@@ -1,0 +1,175 @@
+# ChainScope 价值量参数表
+# 维护规则（见 docs/team-workflow.md）：
+#   - Curator Agent 可提议修改（输出 diff + 出处），Owner 批准后由确定性脚本落库；
+#   - 每条参数必须有 source_type（filing/earnings_call/press/estimate）与 confidence（high/medium/low）；
+#   - 每次修改在 changelog 追加一条记录（不删旧记录）。
+meta:
+  version: 0.1.0
+  as_of: "2026-12-10"
+  disclaimer: 原型阶段数值为示意性估计，用于验证计算引擎与工作流，不构成研究结论。
+
+parameters:
+  - id: P001
+    name: ai_server_bom_gpu_share
+    desc: AI 服务器 BOM 中 GPU 价值占比
+    value: 0.65
+    unit: ratio
+    source_type: estimate
+    source: 产业链拆解普遍口径 60-70%，取中值
+    confidence: high
+    changelog:
+      - {date: "2026-12-10", by: owner, note: 初始值，待 Curator 补充公司级证据}
+
+  - id: P002
+    name: gb200_nvl72_rack_price_usd
+    desc: GB200 NVL72 整机柜价格（估计）
+    value: 3000000
+    unit: USD_per_rack
+    source_type: press
+    source: 公开报道区间 250-350 万美元，取中值
+    confidence: medium
+    changelog:
+      - {date: "2026-12-10", by: owner, note: 初始值}
+
+  - id: P003
+    name: hbm_capacity_per_gpu_gb
+    desc: 各代 GPU 的单卡 HBM 容量
+    value: {H100: 80, H200: 141, B200: 192, GB300: 288, Rubin: 432}
+    unit: GB_per_gpu
+    source_type: press
+    source: NVIDIA 产品资料/发布会公开规格
+    confidence: high
+    changelog:
+      - {date: "2026-12-10", by: owner, note: 初始值；Rubin 为路线图口径，后续核实}
+
+  - id: P004
+    name: hbm_price_per_gb_usd
+    desc: HBM 平均单价（混合代际加权）
+    value: 12
+    unit: USD_per_GB
+    source_type: estimate
+    source: 行业价格报道区间 8-16 美元/GB，取中值
+    confidence: low
+    changelog:
+      - {date: "2026-12-10", by: owner, note: 初始值，价格波动大，需滚动更新}
+
+  - id: P005
+    name: hbm_bit_demand_growth_yoy_2026
+    desc: 2026 年 HBM 需求位元量同比增速
+    value: 0.60
+    unit: ratio
+    source_type: estimate
+    source: 综合三大原厂与调研机构公开预测区间 50-70%
+    confidence: medium
+    changelog:
+      - {date: "2026-12-10", by: owner, note: 初始值"}
+
+  - id: P006
+    name: hbm_supply_share
+    desc: HBM 供应份额（按原厂）
+    value: {SK_Hynix: 0.53, Samsung: 0.28, Micron: 0.19}
+    unit: ratio
+    source_type: estimate
+    source: 2025-2026 年多家调研机构份额估计
+    confidence: medium
+    changelog:
+      - {date: "2026-12-10", by: owner, note: 初始值"}
+
+  - id: P007
+    name: cowos_capacity_wpm_2026
+    desc: 台积电 CoWoS 月产能（2026 年底年化）
+    value: 90000
+    unit: wafers_per_month
+    source_type: press
+    source: 公开报道 2026 年扩产目标区间 7.5-11 万片/月，取中值
+    confidence: medium
+    changelog:
+      - {date: "2026-12-10", by: owner, note: 初始值"}
+
+  - id: P008
+    name: gpu_cost_hbm_share
+    desc: HBM 占 GPU 成本比例
+    value: 0.18
+    unit: ratio
+    source_type: estimate
+    source: 拆解与供应商收入交叉验证，区间 15-20%
+    confidence: medium
+    changelog:
+      - {date: "2026-12-10", by: owner, note: 初始值"}
+
+  - id: P009
+    name: gpu_cost_foundry_share
+    desc: 先进制程晶圆+CoWoS 占 GPU 成本比例
+    value: 0.30
+    unit: ratio
+    source_type: estimate
+    source: 拆解估计区间 25-35%
+    confidence: medium
+    changelog:
+      - {date: "2026-12-10", by: owner, note: 初始值"}
+
+  - id: P010
+    name: hyperscaler_capex_2026e_usd_bn
+    desc: 四大云厂 2026 年 capex 合计（市场一致预期口径）
+    value: 380
+    unit: USD_bn
+    source_type: press
+    source: 公开一致预期区间 350-410（MSFT/GOOGL/AMZN/META 加总），示意
+    confidence: low
+    changelog:
+      - {date: "2026-12-10", by: owner, note: 初始值；逐家拆解在 D2 补充"}
+
+  - id: P011
+    name: hyperscaler_capex_server_share
+    desc: 云厂 capex 中服务器/AI 基建占比
+    value: 0.55
+    unit: ratio
+    source_type: estimate
+    source: 财报口径+公开报道，区间 50-65%
+    confidence: medium
+    changelog:
+      - {date: "2026-12-10", by: owner, note: 初始值"}
+
+  - id: P012
+    name: rack_networking_share
+    desc: 网络芯片/网卡占机柜价值量比例
+    value: 0.08
+    unit: ratio
+    source_type: estimate
+    source: 机柜拆解估计区间 5-10%
+    confidence: medium
+    changelog:
+      - {date: "2026-12-10", by: owner, note: 初始值"}
+
+  - id: P013
+    name: rack_power_cooling_share
+    desc: 电源/散热占机柜价值量比例
+    value: 0.07
+    unit: ratio
+    source_type: estimate
+    source: 拆解估计区间 5-9%
+    confidence: medium
+    changelog:
+      - {date: "2026-12-10", by: owner, note: 初始值"}
+
+  - id: P014
+    name: gpu_units_2026e
+    desc: 2026 年 AI GPU 出货量级（高端训练/推理卡）
+    value: 4200000
+    unit: units
+    source_type: estimate
+    source: 调研机构公开预测区间 350-500 万颗，取中值
+    confidence: low
+    changelog:
+      - {date: "2026-12-10", by: owner, note: 初始值"}
+
+  - id: P015
+    name: nvl72_power_kw
+    desc: GB200 NVL72 机柜功率
+    value: 130
+    unit: kW_per_rack
+    source_type: press
+    source: NVIDIA 技术资料 120-140kW 区间
+    confidence: high
+    changelog:
+      - {date: "2026-12-10", by: owner, note: 初始值"}

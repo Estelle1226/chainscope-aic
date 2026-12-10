@@ -1,0 +1,139 @@
+# AI 算力链图（ChainScope 旗舰链）
+# 语义约定：
+#   node = 产业链环节（含代表公司）；edge = 下游支出向上游采购的价值量占比。
+#   edge.value_share = 下游节点单位支出中流向 to 节点的比例（示意性估计，逐条标注依据）。
+#   各出边之和不强制等于 1，差额为 residual（其他成本，未建模）。
+# 维护规则：节点/边的增删需 Owner 审批；数值修订走 parameters.yaml changelog。
+meta:
+  name: ai_compute_chain
+  version: 0.1.0
+  as_of: "2026-12-10"
+  currency: USD
+  owner: 李雨晴 (EMF27E020)
+  note: 原型示意版。权重为公开资料+产业常识的初始估计，置信度见 confidence 字段。
+
+nodes:
+  - id: apps
+    name: AI 应用与模型
+    tickers: [GOOGL, META, MSFT, AMZN]
+    note: 模型厂商与应用层；OpenAI/Anthropic 未上市，收入体量以公开报道估计。
+
+  - id: hyperscalers
+    name: 超大规模云厂（自建+出租）
+    tickers: [MSFT, GOOGL, AMZN, META]
+    note: capex 的主要决策方，链上需求的最终来源。
+
+  - id: neocloud
+    name: Neocloud（GPU 云）
+    tickers: [CRWV, ORCL, NBIS, IREN]
+    note: 转售/自建 GPU 算力，收入与 GPU 供给强绑定。
+
+  - id: odm
+    name: 服务器 ODM / 整机
+    tickers: [2317.TW, 2382.TW, 6669.TW, SMCI, DELL]
+    note: 组装与系统集成，赚取制造与服务价值量。
+
+  - id: gpu
+    name: GPU / 加速卡
+    tickers: [NVDA, AMD]
+    note: 链上价值量最大的单点，BOM 拆解的核心。
+
+  - id: foundry
+    name: 先进制程 + CoWoS 封装
+    tickers: [TSM]
+    note: 先进制程晶圆代工与 CoWoS 先进封装，产能瓶颈环节之一。
+
+  - id: hbm
+    name: HBM 存储
+    tickers: ["000660.KS", "005930.KS", MU]
+    note: 单 GPU 容量随代际提升，是"含量逻辑"最典型环节。
+
+  - id: networking
+    name: 网络芯片（交换/互连）
+    tickers: [AVGO, MRVL, ALAB]
+    note: 集群规模扩大带动网络价值量占比提升。
+
+  - id: optical
+    name: 光模块
+    tickers: ["300308.SZ", "300502.SZ", COHR, FN]
+    note: 800G→1.6T 升级，速率迭代驱动价值量。
+
+  - id: power_cooling
+    name: 电力与散热
+    tickers: [VRT, "2308.TW", NVT]
+    note: 机柜功率密度上升（NVL72 约 120-140kW）带来的增量环节。
+
+edges:
+  - from: apps
+    to: hyperscalers
+    value_share: 0.35
+    confidence: low
+    basis: 应用层推理支出部分流向云厂 API/算力采购（估计区间 20-50%）。
+
+  - from: hyperscalers
+    to: odm
+    value_share: 0.55
+    confidence: medium
+    basis: 大型云厂 capex 中服务器占比通常约 50-65%（公司财报口径拆分+公开报道）。
+
+  - from: hyperscalers
+    to: power_cooling
+    value_share: 0.12
+    confidence: low
+    basis: 数据中心电力/制冷基础设施占 capex 约 10-15%（公开估计）。
+
+  - from: neocloud
+    to: gpu
+    value_share: 0.65
+    confidence: medium
+    basis: Neocloud 成本中 GPU 采购/折旧占大头（公司招股书成本结构 + 折旧政策）。
+
+  - from: neocloud
+    to: odm
+    value_share: 0.15
+    confidence: low
+    basis: 部分 neocloud 经 ODM 集成整机（估计）。
+
+  - from: odm
+    to: gpu
+    value_share: 0.65
+    confidence: high
+    basis: AI 服务器 BOM 中 GPU 占比约 60-70%（产业链拆解普遍口径）。
+
+  - from: odm
+    to: networking
+    value_share: 0.08
+    confidence: medium
+    basis: 机柜级方案中网络芯片/网卡约占 5-10%（拆解估计）。
+
+  - from: odm
+    to: optical
+    value_share: 0.05
+    confidence: medium
+    basis: 光模块约占机柜价值量 3-7%（800G 口径估计）。
+
+  - from: odm
+    to: power_cooling
+    value_share: 0.07
+    confidence: medium
+    basis: 电源/散热约占 AI 服务器 BOM 5-9%（拆解估计）。
+
+  - from: gpu
+    to: hbm
+    value_share: 0.18
+    confidence: medium
+    basis: HBM 占 GPU 成本约 15-20%（拆解与供应商收入交叉验证）。
+
+  - from: gpu
+    to: foundry
+    value_share: 0.30
+    confidence: medium
+    basis: 先进制程晶圆+CoWoS 封装占 GPU 成本约 25-35%（估计）。
+
+  - from: networking
+    to: foundry
+    value_share: 0.40
+    confidence: low
+    basis: 网络芯片多为台积电先进制程代工（估计）。
+
+residual_note: 各节点出边之外的成本（CPU、通用存储、人力、软件等）未建模，原型阶段忽略。
