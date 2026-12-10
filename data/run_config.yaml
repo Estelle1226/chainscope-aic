@@ -1,0 +1,30 @@
+# ChainScope 周度运行配置（控制器规则的显式载体，见 docs/team-workflow.md §4）
+# 修改本文件的权限归 Owner；管线只读取，不内置任何阈值。
+week: "2026-W50"
+report_title: "ChainScope 链上监测周报"
+
+# 触发规则（确定性）
+triggers:
+  materiality_min: 4        # 事件重大性 >=4 触发辩论候选
+  divergence_threshold_pp: 5.0  # 价格-模型背离残差 >=5pp 触发辩论候选
+  divergence_origin: gpu    # 背离检测锚点节点
+
+# 辩论规则
+debate:
+  topic_node: auto          # auto = 背离残差绝对值最大的触发节点；也可显式指定节点 id
+  min_sources_per_side: 3
+
+# Editor 质量门（确定性部分）
+qc:
+  banned_phrases:
+    - 买入
+    - 卖出
+    - 目标价
+    - 评级
+    - 推荐
+    - buy rating
+    - sell rating
+    - price target
+    - strong buy
+    - overweight
+    - underweight

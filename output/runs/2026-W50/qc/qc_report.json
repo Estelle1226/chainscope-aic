@@ -1,0 +1,36 @@
+{
+  "bull": [
+    {
+      "item": "来源数量",
+      "passed": true,
+      "detail": "4 个独立来源（要求 >= 3）"
+    },
+    {
+      "item": "参数引用存在",
+      "passed": true,
+      "detail": "全部存在"
+    },
+    {
+      "item": "措辞合规（无投资建议）",
+      "passed": true,
+      "detail": "未检出违禁措辞"
+    }
+  ],
+  "bear": [
+    {
+      "item": "来源数量",
+      "passed": true,
+      "detail": "4 个独立来源（要求 >= 3）"
+    },
+    {
+      "item": "参数引用存在",
+      "passed": true,
+      "detail": "全部存在"
+    },
+    {
+      "item": "措辞合规（无投资建议）",
+      "passed": true,
+      "detail": "未检出违禁措辞"
+    }
+  ]
+}

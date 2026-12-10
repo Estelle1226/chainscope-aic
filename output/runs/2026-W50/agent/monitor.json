@@ -1,0 +1,106 @@
+[
+  {
+    "raw_id": "E01",
+    "node_id": "gpu",
+    "event_type": "policy",
+    "materiality": 4,
+    "summary": "12/9 美联储加息落地（事前定价约 95%）。贴现率上行直接压制高估值算力资产，是 W50 全链 risk-off 的宏观触发器；对链上影响以估值端为主、基本面端为辅（本周背离检测以 gpu 为锚即源于此）。",
+    "sources": [
+      "https://www.thevccorner.com/p/the-ai-selloff-wiped-out-8-trillion",
+      "https://finance.yahoo.com/markets/stocks/articles/nasdaq-correction-traders-pricing-december-175102246.html"
+    ],
+    "confidence": "high"
+  },
+  {
+    "raw_id": "E01",
+    "node_id": "neocloud",
+    "event_type": "policy",
+    "materiality": 4,
+    "summary": "同一加息事件对 neocloud 的二次冲击：GPU 抵押贷款利率约 9%，加息推高再融资成本；CRWV 类高杠杆扩张模式对利率路径最敏感（与 E03 信用压力互为印证）。",
+    "sources": [
+      "https://www.thevccorner.com/p/the-ai-selloff-wiped-out-8-trillion",
+      "https://axis-intelligence.com/neocloud-statistics/"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "raw_id": "E02",
+    "node_id": "gpu",
+    "event_type": "other",
+    "materiality": 4,
+    "summary": "NVDA CEO 突然辞职（报道称涉丑闻），单日 -9.3%。市场质疑其对 CoreWeave（持股约 13%）等被投企业的背书与资金支持能力——治理事件冲击链上信用结构，是本周 gpu 节点深跌的核心催化剂。",
+    "sources": [
+      "https://finance.yahoo.com/news/chinese-property-stocks-sink-goldman-015134738.html",
+      "https://8figures.com/blog/stocks/tech-stocks-selloff-november-2026"
+    ],
+    "confidence": "high"
+  },
+  {
+    "raw_id": "E03",
+    "node_id": "neocloud",
+    "event_type": "other",
+    "materiality": 4,
+    "summary": "CoreWeave 创上市以来新低 $44.13（-8.9%）；债务约 350 亿美元，GPU 抵押贷款利率约 9%——再融资成本逼近租金回报，属信用事件而非单纯估值波动。",
+    "sources": [
+      "https://slicast.com/commentary/coreweave-2026-11-05",
+      "https://axis-intelligence.com/neocloud-statistics/"
+    ],
+    "confidence": "high"
+  },
+  {
+    "raw_id": "E04",
+    "node_id": "hbm",
+    "event_type": "earnings",
+    "materiality": 5,
+    "summary": "SK 海力士 Q3 创纪录：营收 104.6 万亿韩元、营业利润率约 80%；NVIDIA Rubin 平台 HBM4 供应份额约 70%——链上基本面最强的逆势信号，同时为 P003/P006 参数级证据。",
+    "sources": [
+      "https://www.kr-inside.com/2026/10/sk-hynix-q3-2026-earnings-analysis-hbm4.html",
+      "https://codeoxi.com/blog/nvidia-sk-hynix-hbm4-deal"
+    ],
+    "confidence": "high"
+  },
+  {
+    "raw_id": "E05",
+    "node_id": "neocloud",
+    "event_type": "guidance",
+    "materiality": 3,
+    "summary": "CoreWeave Q3 电话会披露全线上调 GPU 租用价格：与'租金崩塌'叙事相反，头部 neocloud 仍具定价权。留待周度汇总，不构成独立触发。",
+    "sources": [
+      "https://www.insidedeeptech.com/coreweave-ai-neocloud-gpu-fleet-debt-full-guide/"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "raw_id": "E06",
+    "node_id": "neocloud",
+    "event_type": "supply_chain",
+    "materiality": 2,
+    "summary": "H100 租赁基准价 11 月 10 日读数 $3.06-3.10/GPU-hr，月内企稳；不足以改变判断，存档观察。",
+    "sources": [
+      "https://usd.ai/blog/h100-rental-price"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "raw_id": "E07",
+    "node_id": "hbm",
+    "event_type": "supply_chain",
+    "materiality": 3,
+    "summary": "Bernstein 基于出口数据估计三星 Q3 HBM 收入或短暂反超 SK 海力士；份额之争未定论。影响 P006（供应份额）参数的后续策展方向。",
+    "sources": [
+      "https://codema.ai/articles/hbm4-race-sk-hynix-samsung-micron.html"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "raw_id": "E08",
+    "node_id": "apps",
+    "event_type": "other",
+    "materiality": 2,
+    "summary": "Anthropic IPO 首日未能扭转 AI 情绪：高估值算力资产对新增流动性事件麻木，作为风险偏好指标存档。",
+    "sources": [
+      "https://www.etf.com/sections/features/stocks-erase-2026-gains-ai-selloff-deepens"
+    ],
+    "confidence": "medium"
+  }
+]

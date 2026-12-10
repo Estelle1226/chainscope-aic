@@ -4,6 +4,8 @@ __pycache__/
 .venv/
 output/*
 !output/.gitkeep
+!output/runs/
+!output/runs/**
 temp/
 *.zip
 .DS_Store

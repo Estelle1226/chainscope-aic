@@ -1,0 +1,162 @@
+{
+  "divergence_all": [
+    {
+      "node_id": "neocloud",
+      "node_name": "Neocloud（GPU 云）",
+      "actual_pct": -18.08,
+      "explained_pct": 0.0,
+      "residual_pp": -18.08,
+      "flagged": true
+    },
+    {
+      "node_id": "odm",
+      "node_name": "服务器 ODM / 整机",
+      "actual_pct": -8.43,
+      "explained_pct": 0.0,
+      "residual_pp": -8.43,
+      "flagged": true
+    },
+    {
+      "node_id": "foundry",
+      "node_name": "先进制程 + CoWoS 封装",
+      "actual_pct": -13.88,
+      "explained_pct": -5.46,
+      "residual_pp": -8.42,
+      "flagged": true
+    },
+    {
+      "node_id": "power_cooling",
+      "node_name": "电力与散热",
+      "actual_pct": -7.17,
+      "explained_pct": 0.0,
+      "residual_pp": -7.17,
+      "flagged": true
+    },
+    {
+      "node_id": "networking",
+      "node_name": "网络芯片（交换/互连）",
+      "actual_pct": -5.38,
+      "explained_pct": 0.0,
+      "residual_pp": -5.38,
+      "flagged": true
+    },
+    {
+      "node_id": "apps",
+      "node_name": "AI 应用与模型",
+      "actual_pct": -4.8,
+      "explained_pct": 0.0,
+      "residual_pp": -4.8,
+      "flagged": false
+    },
+    {
+      "node_id": "hyperscalers",
+      "node_name": "超大规模云厂（自建+出租）",
+      "actual_pct": -4.8,
+      "explained_pct": 0.0,
+      "residual_pp": -4.8,
+      "flagged": false
+    },
+    {
+      "node_id": "hbm",
+      "node_name": "HBM 存储",
+      "actual_pct": 0.17,
+      "explained_pct": -3.27,
+      "residual_pp": 3.45,
+      "flagged": false
+    },
+    {
+      "node_id": "optical",
+      "node_name": "光模块",
+      "actual_pct": -0.9,
+      "explained_pct": 0.0,
+      "residual_pp": -0.9,
+      "flagged": false
+    },
+    {
+      "node_id": "gpu",
+      "node_name": "GPU / 加速卡",
+      "actual_pct": -18.19,
+      "explained_pct": -18.19,
+      "residual_pp": 0.0,
+      "flagged": false
+    }
+  ],
+  "sensitivity": {
+    "+10": {
+      "neocloud": 10.0,
+      "gpu": 6.5,
+      "odm": 1.5,
+      "hbm": 1.17,
+      "foundry": 1.95,
+      "networking": 0.12,
+      "optical": 0.07500000000000001,
+      "power_cooling": 0.10500000000000001
+    },
+    "-10": {
+      "neocloud": -10.0,
+      "gpu": -6.5,
+      "odm": -1.5,
+      "hbm": -1.17,
+      "foundry": -1.95,
+      "networking": -0.12,
+      "optical": -0.07500000000000001,
+      "power_cooling": -0.10500000000000001
+    }
+  },
+  "topic_events": [
+    {
+      "raw_id": "E01",
+      "node_id": "neocloud",
+      "event_type": "policy",
+      "materiality": 4,
+      "summary": "同一加息事件对 neocloud 的二次冲击：GPU 抵押贷款利率约 9%，加息推高再融资成本；CRWV 类高杠杆扩张模式对利率路径最敏感（与 E03 信用压力互为印证）。",
+      "sources": [
+        "https://www.thevccorner.com/p/the-ai-selloff-wiped-out-8-trillion",
+        "https://axis-intelligence.com/neocloud-statistics/"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "raw_id": "E03",
+      "node_id": "neocloud",
+      "event_type": "other",
+      "materiality": 4,
+      "summary": "CoreWeave 创上市以来新低 $44.13（-8.9%）；债务约 350 亿美元，GPU 抵押贷款利率约 9%——再融资成本逼近租金回报，属信用事件而非单纯估值波动。",
+      "sources": [
+        "https://slicast.com/commentary/coreweave-2026-11-05",
+        "https://axis-intelligence.com/neocloud-statistics/"
+      ],
+      "confidence": "high"
+    },
+    {
+      "raw_id": "E05",
+      "node_id": "neocloud",
+      "event_type": "guidance",
+      "materiality": 3,
+      "summary": "CoreWeave Q3 电话会披露全线上调 GPU 租用价格：与'租金崩塌'叙事相反，头部 neocloud 仍具定价权。留待周度汇总，不构成独立触发。",
+      "sources": [
+        "https://www.insidedeeptech.com/coreweave-ai-neocloud-gpu-fleet-debt-full-guide/"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "raw_id": "E06",
+      "node_id": "neocloud",
+      "event_type": "supply_chain",
+      "materiality": 2,
+      "summary": "H100 租赁基准价 11 月 10 日读数 $3.06-3.10/GPU-hr，月内企稳；不足以改变判断，存档观察。",
+      "sources": [
+        "https://usd.ai/blog/h100-rental-price"
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "key_metrics": {
+    "hyperscaler_server_spend_usd_bn": 209.0,
+    "annual_hbm_market_usd_bn": 11.4,
+    "hbm_value_per_gpu": {
+      "B200": 2304.0,
+      "GB300": 3456.0
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "week": "2026-W50",
+  "window": "2026-10-25 至 2026-12-10（近 6 周事件，供 W50 周报筛选）",
+  "source_note": "公开报道检索（WebSearch），每条附来源；原始材料，节点映射与重大性由 Monitor Agent 判断",
+  "events": [
+    {
+      "id": "E01",
+      "date": "2026-12-09",
+      "title": "美联储 12 月加息落地",
+      "summary": "市场此前定价 12 月 9 日加息概率约 95%；AI 资产作为长久期资产贴现率上行，全链 risk-off 的宏观触发器。",
+      "sources": [
+        {"title": "The AI Selloff Wiped Out $8 Trillion in 45 Days", "url": "https://www.thevccorner.com/p/the-ai-selloff-wiped-out-8-trillion", "date": "2026-11-21"},
+        {"title": "Nasdaq in Correction, Traders Pricing December Fed Hike", "url": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-correction-traders-pricing-december-175102246.html", "date": "2026-11-18"}
+      ]
+    },
+    {
+      "id": "E02",
+      "date": "2026-11-13",
+      "title": "英伟达 CEO 突然辞职，治理担忧冲击 AI 链",
+      "summary": "Jensen Huang 上周突然辞去 CEO（报道称涉丑闻），NVDA 单日跌 9.3%；市场质疑其对 CoreWeave 等被投企业（持股约 13%）的背书与资金支持能力。",
+      "sources": [
+        {"title": "Stocks Erase 2026 Gains as AI Selloff Deepens", "url": "https://finance.yahoo.com/news/chinese-property-stocks-sink-goldman-015134738.html", "date": "2026-11-21"},
+        {"title": "Why Tech Stocks Are Falling: The November 2026 AI Selloff Explained", "url": "https://8figures.com/blog/stocks/tech-stocks-selloff-november-2026", "date": "2026-11-20"}
+      ]
+    },
+    {
+      "id": "E03",
+      "date": "2026-11-04",
+      "title": "CoreWeave 股价创上市以来新低，信用压力发酵",
+      "summary": "CRWV 收跌 $44.13（-8.9%）创 Nasdaq 上市以来新低；债务约 350 亿美元，GPU 抵押贷款利率约 9%，再融资成本逼近租金回报。",
+      "sources": [
+        {"title": "CoreWeave New All-Time Low at $44.13 as Credit Stress Deepens", "url": "https://slicast.com/commentary/coreweave-2026-11-05", "date": "2026-11-05"},
+        {"title": "Neocloud Statistics 2026: CoreWeave's $35 Billion Debt", "url": "https://axis-intelligence.com/neocloud-statistics/", "date": "2026-11-05"}
+      ]
+    },
+    {
+      "id": "E04",
+      "date": "2026-10-28",
+      "title": "SK 海力士 Q3 创纪录：HBM4 锁定 Rubin 约 70% 份额",
+      "summary": "Q3 营收 104.6 万亿韩元、营业利润率约 80%；对 NVIDIA Rubin 平台 HBM4 供应份额约 70%，与 NVIDIA 7 月签订 5000 亿美元级多年合作。",
+      "sources": [
+        {"title": "SK Hynix Q3 2026 Earnings Analysis", "url": "https://www.kr-inside.com/2026/10/sk-hynix-q3-2026-earnings-analysis-hbm4.html", "date": "2026-10-29"},
+        {"title": "Nvidia SK Hynix $500B HBM4 Deal Explained", "url": "https://codeoxi.com/blog/nvidia-sk-hynix-hbm4-deal", "date": "2026-08-05"}
+      ]
+    },
+    {
+      "id": "E05",
+      "date": "2026-11-21",
+      "title": "CoreWeave Q3 电话会：GPU 租用价格上调",
+      "summary": "CoreWeave 在 Q3 电话会披露全线上调 GPU 租用价格——与'租金崩塌'叙事相反，头部 neocloud 仍具定价权。",
+      "sources": [
+        {"title": "CoreWeave: A Full Guide to the AI Neocloud", "url": "https://www.insidedeeptech.com/coreweave-ai-neocloud-gpu-fleet-debt-full-guide/", "date": "2026-11-21"}
+      ]
+    },
+    {
+      "id": "E06",
+      "date": "2026-11-10",
+      "title": "H100 租赁基准价 11 月企稳于 $3.06-3.10/GPU-小时",
+      "summary": "Silicon Data 11 月 10 日读数 $3.06/GPU-hr，Ornn $3.10——较 hyperscaler 按需价低约 55-75%，但月内未现失速下跌。",
+      "sources": [
+        {"title": "H100 Rental Price: Neocloud Indexes vs Hyperscaler List Prices", "url": "https://usd.ai/blog/h100-rental-price", "date": "2026-11-12"}
+      ]
+    },
+    {
+      "id": "E07",
+      "date": "2026-10-22",
+      "title": "Bernstein 估计三星 Q3 HBM 收入一度反超 SK 海力士",
+      "summary": "基于出口数据的估计（Investing.com 10/22 报道）：三星或在 Q3 按收入短暂反超；SK 海力士 10/28 正式财报仍创纪录，HBM4 份额之争未定论。",
+      "sources": [
+        {"title": "The HBM4 race: where SK hynix, Samsung and Micron stand in October 2026", "url": "https://codema.ai/articles/hbm4-race-sk-hynix-samsung-micron.html", "date": "2026-10-22"}
+      ]
+    },
+    {
+      "id": "E08",
+      "date": "2026-11-19",
+      "title": "Anthropic IPO 上市首日未能扭转 AI 情绪",
+      "summary": "Anthropic 周四挂牌，但大盘当周仍深跌——AI 叙事股对新增流动性事件麻木，资金继续撤离高估值算力资产。",
+      "sources": [
+        {"title": "Stocks Erase 2026 Gains as AI Selloff Deepens", "url": "https://www.etf.com/sections/features/stocks-erase-2026-gains-ai-selloff-deepens", "date": "2026-11-20"}
+      ]
+    }
+  ]
+}

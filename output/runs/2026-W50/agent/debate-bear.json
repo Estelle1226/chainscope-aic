@@ -1,0 +1,28 @@
+{
+  "side": "bear",
+  "node_id": "neocloud",
+  "thesis": "Neocloud 的 -18% 是信用重定价而非情绪错杀：高杠杆、GPU 残值波动与客户集中三重脆弱性叠加，利率上行直接压缩利差安全垫；价格领先于报表，市场隐含的未来租金与续约假设正在下修。",
+  "evidence": [
+    {
+      "point": "CoreWeave 债务约 350 亿美元、GPU 抵押贷款利率约 9%，11/4 股价创上市以来新低 $44.13——再融资成本已逼近租金回报，利差安全垫极薄；而其成本结构中 GPU 采购/折旧占比约 65%（P009），上游议价空间有限。",
+      "source": "https://axis-intelligence.com/neocloud-statistics/",
+      "param_refs": ["P009"]
+    },
+    {
+      "point": "12/9 加息落地对 neocloud 是二次打击：GPU 抵押贷普遍为浮动利率，加息直接推高利息支出，高杠杆模式对利率路径的敏感度为链上最高（Monitor 结构化事件 E01b，materiality 4）。",
+      "source": "https://www.thevccorner.com/p/the-ai-selloff-wiped-out-8-trillion",
+      "param_refs": []
+    },
+    {
+      "point": "NVDA CEO 辞职动摇了'GPU 厂商为 neocloud 信用背书'的隐含结构：NVDA 持有 CoreWeave 约 13% 股权，市场开始质疑循环融资安排下需求与融资的可持续性——neocloud 的长约质量本身被打上问号。",
+      "source": "https://finance.yahoo.com/news/chinese-property-stocks-sink-goldman-015134738.html",
+      "param_refs": []
+    },
+    {
+      "point": "背离检测显示 neocloud 残差 -18.08pp（实际 -18.08% vs 模型可解释 0%）：即便计入 GPU 锚点冲击的传导，价格隐含的预期下修幅度远超基本面数据所能解释的范围——价格通常在报表之前说话。",
+      "source": "engine_snapshot: divergence_all[neocloud]",
+      "param_refs": []
+    }
+  ],
+  "caveats": "若 CoreWeave 的 Q3 提价兑现为利润率改善、且长约续约率维持高位，则空头叙事被证伪——提价事实（E05）是本方最难反驳的反方证据；此外云厂 capex 指引（P010A-D）至今未下修。"
+}

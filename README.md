@@ -39,6 +39,10 @@ python src/calc/apply_diff.py examples/diff_p010_split.json --approve  # 批准�
 
 # 5. 运行全部单元测试
 python -m unittest discover tests -v
+
+# 6. 周度工作流（控制器编排：Monitor -> 触发 -> 引擎 -> 辩论 -> 质检 -> 成稿）
+python src/run_weekly.py            # 产物缺失时抛 PendingAgentInput 等待 agent 执行
+python src/run_weekly.py            # agent 写回 JSON 后重跑进入下一阶段（可回放）
 ```
 
 ## 文件导览
@@ -62,12 +66,17 @@ chainscope/
 │   │   ├── divergence.py      # 背离检测：价格实际涨幅 vs 模型可解释涨幅
 │   │   └── apply_diff.py      # 参数变更审批流（Curator 提议 -> Owner 批准 -> 落库）
 │   ├── data/fetch_prices.py   # 行情快照抓取（数据层，网络请求只在这里）
-│   ├── agents/                # agent 角色（当前为设计桩，逐步实现）
+│   ├── agents/                # agent 角色契约（dataclass；判断力经 backend 交接）
+│   ├── backends.py            # JsonFileBackend：agent 输出=JSON 文件，缺则抛 PendingAgentInput
+│   ├── run_weekly.py          # 周度管线编排器（控制器规则：触发/质检/落盘）
 │   └── report/                # 报告生成（后续迭代实现）
 ├── prompts/                   # 各 agent 角色的 prompt 定义
 ├── skills/chainscope-curator/ # 项目 skill：参数策展标准流程与红线
 ├── examples/                  # 审批流 batch 示例（含已批准的 P010 拆分）
-└── tests/                     # 单元测试（传导/审批流/背离检测）
+├── data/events/               # 周度事件 feed（原始材料，附来源）
+├── data/run_config.yaml       # 控制器规则的显式载体（阈值/违禁词）
+├── output/runs/               # 周度运行归档（agent 输入输出全留痕，可回放）
+└── tests/                     # 单元测试（传导/审批流/背离/管线回放）
 ```
 
 ## 数据边界与免责声明
