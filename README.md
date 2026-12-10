@@ -27,7 +27,17 @@ ChainScope 是一家 AI-native 投研公司，服务**科技赛道权益研究�
 # 1. 运行确定性传导引擎 demo：云厂 capex +10% 沿链传导到各环节
 python src/calc/propagation.py
 
-# 2. 运行单元测试
+# 2. 刷新行情快照（真实数据，来源 Yahoo Finance，落盘 data/market/）
+python src/data/fetch_prices.py
+
+# 3. 背离检测：以 gpu 节点实际涨幅为锚，输出各节点"价格 vs 模型"残差
+python src/calc/divergence.py
+
+# 4. 参数审批流：干跑 -> Owner 批准 -> 落库（见 skills/chainscope-curator）
+python src/calc/apply_diff.py examples/diff_p010_split.json            # 干跑
+python src/calc/apply_diff.py examples/diff_p010_split.json --approve  # 批准后执行
+
+# 5. 运行全部单元测试
 python -m unittest discover tests -v
 ```
 
@@ -39,15 +49,25 @@ chainscope/
 ├── docs/
 │   ├── company-brief.md       # 公司/客户/产品/质量判据定义
 │   └── team-workflow.md       # 团队架构、工作流、决策 vs 规则、Owner 审批清单
-├── data/chain/
-│   ├── chain_graph.yaml       # AI 算力链节点与价值量权重（边）
-│   └── parameters.yaml        # 价值量参数表（数值/单位/来源/置信度/变更日志）
+├── data/
+│   ├── chain/
+│   │   ├── chain_graph.yaml       # AI 算力链节点与价值量权重（边）
+│   │   └── parameters.yaml        # 价值量参数表（数值/单位/来源/置信度/变更日志）
+│   └── market/
+│       ├── price_snapshot.csv     # 链上成分股行情快照（真实数据 + 抓取状态）
+│       └── price_snapshot.meta.json
 ├── src/
-│   ├── calc/propagation.py    # 确定性传导计算引擎（所有算术只在这里）
+│   ├── calc/
+│   │   ├── propagation.py     # 确定性传导计算引擎（所有算术只在这里）
+│   │   ├── divergence.py      # 背离检测：价格实际涨幅 vs 模型可解释涨幅
+│   │   └── apply_diff.py      # 参数变更审批流（Curator 提议 -> Owner 批准 -> 落库）
+│   ├── data/fetch_prices.py   # 行情快照抓取（数据层，网络请求只在这里）
 │   ├── agents/                # agent 角色（当前为设计桩，逐步实现）
 │   └── report/                # 报告生成（后续迭代实现）
 ├── prompts/                   # 各 agent 角色的 prompt 定义
-└── tests/test_propagation.py  # 传导引擎单元测试
+├── skills/chainscope-curator/ # 项目 skill：参数策展标准流程与红线
+├── examples/                  # 审批流 batch 示例（含已批准的 P010 拆分）
+└── tests/                     # 单元测试（传导/审批流/背离检测）
 ```
 
 ## 数据边界与免责声明
