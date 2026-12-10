@@ -4,6 +4,7 @@ __pycache__/
 .venv/
 output/*
 !output/.gitkeep
+!output/*.md
 !output/runs/
 !output/runs/**
 temp/
