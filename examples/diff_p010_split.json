@@ -1,0 +1,89 @@
+{
+  "batch_id": "C2026-1210-01",
+  "proposed_by": "curator-agent",
+  "summary": "拆分云厂 capex 合计为逐家参数：支持单家指引变动的事件级传导测算",
+  "diffs": [
+    {
+      "op": "update",
+      "param_id": "P010",
+      "old_value": 380,
+      "proposed_value": 380,
+      "source": "P010A-D 之和，作为派生校验值保留",
+      "source_type": "estimate",
+      "confidence": "low",
+      "rationale": "P010 保留为合计校验值，直接维护 P010A-D 逐家参数"
+    },
+    {
+      "op": "add",
+      "param_id": "P010A",
+      "source": "公司公开 capex 指引与一致预期外推（原型示意值）",
+      "source_type": "estimate",
+      "confidence": "low",
+      "rationale": "逐家拆分：支持单家 capex 指引变动的事件级传导",
+      "param": {
+        "id": "P010A",
+        "name": "hyperscaler_capex_2026e_msft_usd_bn",
+        "desc": "微软 2026 年 capex 预期",
+        "value": 110,
+        "unit": "USD_bn",
+        "source_type": "estimate",
+        "source": "公开 capex 指引与一致预期外推（原型示意）",
+        "confidence": "low"
+      }
+    },
+    {
+      "op": "add",
+      "param_id": "P010B",
+      "source": "公司公开 capex 指引与一致预期外推（原型示意值）",
+      "source_type": "estimate",
+      "confidence": "low",
+      "rationale": "逐家拆分：支持单家 capex 指引变动的事件级传导",
+      "param": {
+        "id": "P010B",
+        "name": "hyperscaler_capex_2026e_googl_usd_bn",
+        "desc": "谷歌 2026 年 capex 预期",
+        "value": 95,
+        "unit": "USD_bn",
+        "source_type": "estimate",
+        "source": "公开 capex 指引与一致预期外推（原型示意）",
+        "confidence": "low"
+      }
+    },
+    {
+      "op": "add",
+      "param_id": "P010C",
+      "source": "公司公开 capex 指引与一致预期外推（原型示意值）",
+      "source_type": "estimate",
+      "confidence": "low",
+      "rationale": "逐家拆分：支持单家 capex 指引变动的事件级传导",
+      "param": {
+        "id": "P010C",
+        "name": "hyperscaler_capex_2026e_amzn_usd_bn",
+        "desc": "亚马逊 2026 年 capex 预期",
+        "value": 95,
+        "unit": "USD_bn",
+        "source_type": "estimate",
+        "source": "公开 capex 指引与一致预期外推（原型示意）",
+        "confidence": "low"
+      }
+    },
+    {
+      "op": "add",
+      "param_id": "P010D",
+      "source": "公司公开 capex 指引与一致预期外推（原型示意值）",
+      "source_type": "estimate",
+      "confidence": "low",
+      "rationale": "逐家拆分：支持单家 capex 指引变动的事件级传导",
+      "param": {
+        "id": "P010D",
+        "name": "hyperscaler_capex_2026e_meta_usd_bn",
+        "desc": "Meta 2026 年 capex 预期",
+        "value": 80,
+        "unit": "USD_bn",
+        "source_type": "estimate",
+        "source": "公开 capex 指引与一致预期外推（原型示意）",
+        "confidence": "low"
+      }
+    }
+  ]
+}

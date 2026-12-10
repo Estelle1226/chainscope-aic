@@ -94,8 +94,12 @@ def annual_hbm_market_usd(params: dict) -> float:
 
 
 def hyperscaler_server_spend_usd_bn(params: dict) -> float:
-    """云厂 capex → 服务器支出 = capex 合计 × 服务器占比（P010 × P011）。"""
-    return float(params["P010"]["value"]) * float(params["P011"]["value"])
+    """云厂 capex → 服务器支出 = 逐家 capex 合计 × 服务器占比（P010A-D × P011）。
+
+    P010 为派生校验值，应等于 P010A-D 之和（一致性由测试保证）。
+    """
+    capex = sum(float(params[p]["value"]) for p in ("P010A", "P010B", "P010C", "P010D"))
+    return capex * float(params["P011"]["value"])
 
 
 def demo() -> None:

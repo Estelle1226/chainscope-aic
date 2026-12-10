@@ -81,6 +81,12 @@ class TestRealChainData(unittest.TestCase):
         spend = hyperscaler_server_spend_usd_bn(self.params)
         self.assertAlmostEqual(spend, 380 * 0.55, places=6)
 
+    def test_per_company_capex_matches_aggregate(self):
+        per_company = sum(
+            float(self.params[f"P010{c}"]["value"]) for c in "ABCD"
+        )
+        self.assertAlmostEqual(per_company, float(self.params["P010"]["value"]))
+
 
 if __name__ == "__main__":
     unittest.main()

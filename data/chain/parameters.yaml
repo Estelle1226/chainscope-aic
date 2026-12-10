@@ -117,6 +117,7 @@ parameters:
     source: 公开一致预期区间 350-410（MSFT/GOOGL/AMZN/META 加总），示意
     confidence: low
     changelog:
+      - {date: "2026-12-10", by: owner, note: "approved batch C2026-1210-01: P010 保留为合计校验值，直接维护 P010A-D 逐家参数"}
       - {date: "2026-12-10", by: owner, note: 初始值；逐家拆解在 D2 补充"}
 
   - id: P011
@@ -173,3 +174,43 @@ parameters:
     confidence: high
     changelog:
       - {date: "2026-12-10", by: owner, note: 初始值"}
+  - id: P010A
+    name: hyperscaler_capex_2026e_msft_usd_bn
+    desc: 微软 2026 年 capex 预期
+    value: 110
+    unit: USD_bn
+    source_type: estimate
+    source: 公开 capex 指引与一致预期外推（原型示意）
+    confidence: low
+    changelog:
+      - {date: "2026-12-10", by: owner, note: "approved batch C2026-1210-01: 逐家拆分：支持单家 capex 指引变动的事件级传导"}
+  - id: P010B
+    name: hyperscaler_capex_2026e_googl_usd_bn
+    desc: 谷歌 2026 年 capex 预期
+    value: 95
+    unit: USD_bn
+    source_type: estimate
+    source: 公开 capex 指引与一致预期外推（原型示意）
+    confidence: low
+    changelog:
+      - {date: "2026-12-10", by: owner, note: "approved batch C2026-1210-01: 逐家拆分：支持单家 capex 指引变动的事件级传导"}
+  - id: P010C
+    name: hyperscaler_capex_2026e_amzn_usd_bn
+    desc: 亚马逊 2026 年 capex 预期
+    value: 95
+    unit: USD_bn
+    source_type: estimate
+    source: 公开 capex 指引与一致预期外推（原型示意）
+    confidence: low
+    changelog:
+      - {date: "2026-12-10", by: owner, note: "approved batch C2026-1210-01: 逐家拆分：支持单家 capex 指引变动的事件级传导"}
+  - id: P010D
+    name: hyperscaler_capex_2026e_meta_usd_bn
+    desc: Meta 2026 年 capex 预期
+    value: 80
+    unit: USD_bn
+    source_type: estimate
+    source: 公开 capex 指引与一致预期外推（原型示意）
+    confidence: low
+    changelog:
+      - {date: "2026-12-10", by: owner, note: "approved batch C2026-1210-01: 逐家拆分：支持单家 capex 指引变动的事件级传导"}
