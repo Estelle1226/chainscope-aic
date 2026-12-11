@@ -223,7 +223,7 @@ def build(week: str) -> None:
 <p class="sub">控制器规则（{esc(week)}）：materiality ≥ {triggers['rules']['materiality_min']} 或背离残差 ≥ {triggers['rules']['divergence_threshold_pp']}pp → 触发辩论；Owner 批准后才可落库与发布。</p>
 <div class="cards">
 <div class="card"><div class="num">{n_ok}/{n_all}</div><div class="lbl">确定性质量门通过</div></div>
-<div class="card"><div class="num">30</div><div class="lbl">单元与回放测试通过</div></div>
+<div class="card"><div class="num">41</div><div class="lbl">单元与回放测试通过</div></div>
 <div class="card"><div class="num">{esc(approval['status'])}</div><div class="lbl">Owner 状态（{esc(approval['approved_date'])}）</div></div>
 </div>
 <pre>Monitor (agent) → 触发判定 (规则) → propagation/divergence (确定性引擎)
