@@ -15,16 +15,26 @@ class TestSiteBuild(unittest.TestCase):
 
     def test_required_files_exist(self):
         for rel in ("index.html", ".nojekyll", "assets/style.css", "assets/divergence.png",
-                    "assets/ChainScope_2026-W50.pdf"):
+                    "assets/ChainScope_2026-W50.pdf", "assets/data.js", "assets/sim.js", "assets/app.js"):
             self.assertTrue((SITE_DIR / rel).exists(), f"missing {rel}")
 
     def test_all_local_asset_references_resolve(self):
         refs = re.findall(r'(?:src|href)="([^"]+)"', self.html)
         local = [r for r in refs if not r.startswith(("http", "#"))]
-        expected = {"assets/style.css", "assets/divergence.png", "assets/ChainScope_2026-W50.pdf"}
+        expected = {"assets/style.css", "assets/divergence.png", "assets/ChainScope_2026-W50.pdf",
+                    "assets/data.js", "assets/sim.js", "assets/app.js"}
         self.assertTrue(expected.issubset(set(local)))
         for r in local:
             self.assertTrue((SITE_DIR / r).resolve().exists(), f"broken local ref: {r}")
+
+    def test_interactive_hooks_present(self):
+        for hook in ('id="sim-origin"', 'id="sim-shock"', 'id="sim-output"', 'id="node-detail"',
+                     'class="chain-node"', 'data-step="step-6"', 'id="param-search"'):
+            self.assertIn(hook, self.html)
+        data_js = (SITE_DIR / "assets" / "data.js").read_text(encoding="utf-8")
+        self.assertIn("window.CHAIN_DATA", data_js)
+        self.assertIn("window.WORKFLOW_DATA", data_js)
+        self.assertIn("review_items", data_js)
 
     def test_external_links_wellformed(self):
         urls = re.findall(r'href="(https?://[^"]+)"', self.html)

@@ -1,9 +1,9 @@
 """静态站点生成器：把链图、参数库、W50 运行归档渲染为 GitHub Pages 就绪的 docs/。
 
-零外部模板依赖（标准库 html），输出：
-  docs/index.html, docs/assets/style.css, docs/assets/divergence.png,
-  docs/assets/ChainScope_<week>.pdf, docs/.nojekyll
-docs/ 同时保留设计文档（*.md）；GitHub Pages 选 main + /docs 即可发布。
+输出 docs/index.html + docs/assets/{style.css,sim.js,app.js,data.js,divergence.png,
+ChainScope_<week>.pdf} + docs/.nojekyll；docs/ 同时保留设计文档（*.md）。
+若存在 data/market/live_divergence.json（由 Actions 刷新流程生成），背离看板与
+图表使用最新行情重算结果；否则回退到已批准的 W50 归档。GitHub Pages 选 main+/docs。
 用法：python src/site/build_site.py [--week 2026-W50]
 """
 from __future__ import annotations
@@ -19,38 +19,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import yaml
 
+from src.report.plots import render_divergence
+
 ROOT = Path(__file__).resolve().parents[2]
 SITE_DIR = ROOT / "docs"
+STATIC_DIR = Path(__file__).resolve().parent / "static"
 OUT_DIR = ROOT / "output"
-
-CSS = """
-:root{--blue:#203E70;--rule:#B9C8DF;--ink:#1a2230;--muted:#5b6575;--bg:#f7f9fc;--red:#b23a3a;--green:#1f6f50}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
-a{color:var(--blue)}nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--rule);z-index:10}
-nav .wrap{display:flex;gap:18px;align-items:center;padding:12px 24px;flex-wrap:wrap}
-nav .brand{font-weight:700;color:var(--blue);margin-right:auto;text-decoration:none}
-nav a:not(.brand){text-decoration:none;font-size:14px}.btn{background:var(--blue);color:#fff!important;padding:6px 14px;border-radius:4px}
-.wrap{max-width:1100px;margin:0 auto;padding:0 24px}section{padding:40px 0;border-bottom:1px solid var(--rule)}
-h1{font-size:32px;line-height:1.3;margin:0 0 12px}h2{font-size:22px;color:var(--blue);margin:0 0 6px}h3{margin:0 0 8px}
-.sub{color:var(--muted);margin:0 0 20px}.finding{background:#fff;border-left:4px solid var(--blue);padding:16px 20px;margin:24px 0;font-size:16px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:20px 0}
-.card{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:14px 16px}.card .num{font-size:26px;font-weight:700;color:var(--blue)}
-.card .lbl{font-size:13px;color:var(--muted)}
-.workspaces{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.ws{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:16px;text-decoration:none;color:inherit}
-.ws .idx{font-size:12px;color:var(--muted)}.ws b{display:block;color:var(--blue);margin:4px 0}
-table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}th,td{padding:8px 10px;border-bottom:1px solid #e5eaf2;text-align:left;vertical-align:top}
-th{background:#eef3fa;color:var(--blue)}td.num{text-align:right;font-variant-numeric:tabular-nums}
-tr.flag{background:#fff5f5}.badge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;background:#e8eef7;color:var(--blue);margin:1px 2px}
-.badge.high{background:#e5f4ec;color:var(--green)}.badge.low{background:#fdecec;color:var(--red)}.badge.med{background:#fff6df;color:#8a6100}
-.svgbox{overflow-x:auto;background:#fff;border:1px solid var(--rule);border-radius:6px;margin:16px 0}
-.svgbox svg{min-width:780px;display:block}
-.debate{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}.side{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:18px}
-.side.bull{border-top:4px solid var(--green)}.side.bear{border-top:4px solid var(--red)}
-.side ul{padding-left:18px}.caveat{background:#f7f9fc;border-radius:4px;padding:10px 12px;font-size:13px;margin-top:12px}
-input[type=search]{width:100%;max-width:360px;padding:8px 12px;border:1px solid var(--rule);border-radius:4px;margin-bottom:12px}
-pre{background:#1f2937;color:#e5e7eb;padding:14px 16px;border-radius:6px;overflow-x:auto;font-size:13px}
-footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
-"""
 
 POSITIONS = {
     "apps": (40, 40), "hyperscalers": (300, 40), "neocloud": (580, 40),
@@ -59,6 +33,19 @@ POSITIONS = {
     "optical": (60, 460),
 }
 TIER_LABELS = ["下游需求", "整机与算力", "上游制造/存储", "互联/电力"]
+
+REVIEW_ITEMS = [
+    {"issue": "黄仁勋辞职漏掉 11/23 复职反转且日期有误", "fix": "核实 11/12 辞职、11/23 复职（+31%）；重写叙事：12 月下跌主因归于宏观贴现率"},
+    {"issue": "CoreWeave 新低日期与价位无法印证", "fix": "改用 11/5 $40.58（52 周新低）与 11/20 $39.51（跌破发行价），附 filing 债务本金"},
+    {"issue": "GPU 抵押贷 9% 口径偏旧", "fix": "新增事件 E09 与参数 P016（新发 Meta 担保贷 7%-7.5%），区分新旧口径"},
+    {"issue": "债务与持股数缺明确出处", "fix": "债务补 6/30 报告本金 355.5 亿美元（filing 口径），移除未独立坐实的持股表述"},
+    {"issue": "事件窗口起点与 E07（10-22）矛盾", "fix": "事件窗口起点调整为 2026-10-20"},
+    {"issue": "事件表编号与日期乱序", "fix": "报告与 PDF 表格统一按日期倒序排列"},
+    {"issue": "HBM 残差舍入不一致（3.45 vs 3.44）", "fix": "修正 divergence.py：先舍入展示值再相减，统一为 +3.44pp 并加回归测试"},
+    {"issue": "“本月”用词不准确", "fix": "全文改为“窗口期（2026-11-10 至 2026-12-10）”"},
+    {"issue": "“建议客户”措辞偏指导性", "fix": "弱化为“可据以下三个数据点跟踪验证多空双方论点”"},
+    {"issue": "引号混排", "fix": "正文引号统一"},
+]
 
 
 def esc(x: object) -> str:
@@ -86,15 +73,20 @@ def render_chain_svg(nodes: list[dict], edges: list[dict]) -> str:
             d = f"M {sx} {y1 + h} C {sx} {my_c}, {tx} {my_c}, {tx} {y2 - 4}"
             mx, my = (sx + tx) / 2, (y1 + h + y2) / 2
         pct = round(float(e["value_share"]) * 100)
-        parts.append(f'<path d="{d}" fill="none" stroke="#8aa2c8" stroke-width="1.5" stroke-opacity="0.55" marker-end="url(#arr)"/>')
-        parts.append(f'<rect x="{mx - 16}" y="{my - 10}" width="32" height="16" rx="8" fill="#fff" stroke="#d5dfee" stroke-width="0.8"/>')
-        parts.append(f'<text x="{mx}" y="{my + 2}" text-anchor="middle" font-size="10" fill="{ "#203E70" }">{pct}%</text>')
+        parts.append(
+            f'<path class="edge-path" data-edge="{esc(e["from"])}->{esc(e["to"])}" d="{d}" fill="none" '
+            f'stroke="#8aa2c8" stroke-width="1.5" stroke-opacity="0.55" marker-end="url(#arr)"/>'
+        )
+        parts.append(f'<rect x="{mx - 16}" y="{my - 10}" width="32" height="16" rx="8" fill="#fff" stroke="#d5dfee" stroke-width="0.8" pointer-events="none"/>')
+        parts.append(f'<text x="{mx}" y="{my + 2}" text-anchor="middle" font-size="10" fill="#203E70" pointer-events="none">{pct}%</text>')
     for n in nodes:
         x, y = POSITIONS[n["id"]]
         tickers = ", ".join(n.get("tickers", [])[:3])
+        parts.append(f'<g class="chain-node" data-id="{esc(n["id"])}" tabindex="0" role="button" aria-label="{esc(names[n["id"]])}">')
         parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="#f4f7fc" stroke="#203E70" stroke-width="1.2"/>')
-        parts.append(f'<text x="{x + 10}" y="{y + 22}" font-size="12" font-weight="bold" fill="#203E70">{esc(names[n["id"]])}</text>')
-        parts.append(f'<text x="{x + 10}" y="{y + 42}" font-size="10" fill="#5b6575">{esc(tickers)}</text>')
+        parts.append(f'<text x="{x + 10}" y="{y + 22}" font-size="12" font-weight="bold" fill="#203E70" pointer-events="none">{esc(names[n["id"]])}</text>')
+        parts.append(f'<text x="{x + 10}" y="{y + 42}" font-size="10" fill="#5b6575" pointer-events="none">{esc(tickers)}</text>')
+        parts.append("</g>")
     parts.append("</svg>")
     return "\n".join(parts)
 
@@ -106,25 +98,64 @@ def build(week: str) -> None:
     run = OUT_DIR / "runs" / week
     triggers = json.loads((run / "engine/triggers.json").read_text(encoding="utf-8"))
     engine_snap = json.loads((run / "engine/engine_snapshot.json").read_text(encoding="utf-8"))
+    monitor_events = json.loads((run / "agent/monitor.json").read_text(encoding="utf-8"))
+    feed = json.loads((run / "inputs/feed.json").read_text(encoding="utf-8"))["events"]
     bull = json.loads((run / "agent/debate-bull.json").read_text(encoding="utf-8"))
     bear = json.loads((run / "agent/debate-bear.json").read_text(encoding="utf-8"))
     qc = json.loads((run / "qc/qc_report.json").read_text(encoding="utf-8"))
     approval = json.loads((run / "approval.json").read_text(encoding="utf-8"))
 
+    # 若 CI 刷新流程产出了最新背离结果则优先使用，否则回退到已批准的 W50 归档
+    live_path = ROOT / "data/market/live_divergence.json"
+    live = json.loads(live_path.read_text(encoding="utf-8")) if live_path.exists() else None
+    div_rows_data = live["rows"] if live else engine_snap["divergence_all"]
+    div_window = live["window_label"] if live else "2026-11-10 至 2026-12-10"
+
     (SITE_DIR / "assets").mkdir(parents=True, exist_ok=True)
-    shutil.copy2(OUT_DIR / "figures/divergence.png", SITE_DIR / "assets/divergence.png")
+    for asset in ("style.css", "sim.js", "app.js"):
+        shutil.copy2(STATIC_DIR / asset, SITE_DIR / "assets" / asset)
+    pdf_fig, png_fig = render_divergence(div_rows_data, OUT_DIR / "figures", div_window)
+    shutil.copy2(png_fig, SITE_DIR / "assets/divergence.png")
     shutil.copy2(OUT_DIR / f"ChainScope_{week}.pdf", SITE_DIR / f"assets/ChainScope_{week}.pdf")
     (SITE_DIR / ".nojekyll").write_text("", encoding="utf-8")
-    (SITE_DIR / "assets/style.css").write_text(CSS.strip() + "\n", encoding="utf-8")
+
+    chain_payload = {
+        "nodes": [{"id": n["id"], "name": n["name"], "tickers": n.get("tickers", [])} for n in graph["nodes"]],
+        "edges": [
+            {"from": e["from"], "to": e["to"], "value_share": e["value_share"],
+             "confidence": e["confidence"], "basis": e["basis"]}
+            for e in graph["edges"]
+        ],
+        "divergence": div_rows_data,
+        "events": monitor_events,
+    }
+    wf_payload = {
+        "rules": triggers["rules"],
+        "feed_count": len(feed),
+        "events": monitor_events,
+        "event_triggers": triggers["event_triggers"],
+        "divergence_flags": triggers["divergence_flags"],
+        "debate_topic": triggers["debate_topic"],
+        "bull": bull,
+        "bear": bear,
+        "qc": qc,
+        "approval": approval,
+        "review_items": REVIEW_ITEMS,
+    }
+    data_js = (
+        "window.CHAIN_DATA = " + json.dumps(chain_payload, ensure_ascii=False) + ";\n"
+        "window.WORKFLOW_DATA = " + json.dumps(wf_payload, ensure_ascii=False) + ";\n"
+    )
+    (SITE_DIR / "assets" / "data.js").write_text(data_js, encoding="utf-8")
 
     nodes, edges, params = graph["nodes"], graph["edges"], params_doc["parameters"]
-    flagged_n = sum(1 for d in engine_snap["divergence_all"] if d["flagged"])
+    flagged_n = sum(1 for d in div_rows_data if d["flagged"])
 
     div_rows = "".join(
         f'<tr class="{"flag" if d["flagged"] else ""}"><td>{esc(d["node_name"])}</td>'
         f'<td class="num">{d["actual_pct"]:+.2f}%</td><td class="num">{d["explained_pct"]:+.2f}%</td>'
         f'<td class="num">{d["residual_pp"]:+.2f}pp</td><td>{"⚑ 触发" if d["flagged"] else "—"}</td></tr>'
-        for d in engine_snap["divergence_all"]
+        for d in div_rows_data
     )
 
     def side_card(b: dict, cls: str, label: str) -> str:
@@ -164,13 +195,15 @@ def build(week: str) -> None:
 
     n_ok = sum(1 for gates in qc.values() for g in gates if g["passed"])
     n_all = sum(len(gates) for gates in qc.values())
+    data_asof = snap_meta.get("status_note") or "2026-11-10 至 2026-12-10"
+
     html_doc = f"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ChainScope 链视研究 · 以链为单位的科技投研</title><link rel="stylesheet" href="assets/style.css"></head>
 <body>
 <nav><div class="wrap">
 <a class="brand" href="#top">ChainScope 链视研究</a>
-<a href="#chain">产业链图谱</a><a href="#divergence">背离看板</a><a href="#debate">多空辩论</a><a href="#params">参数库</a><a href="#workflow">工作流与验证</a>
+<a href="#chain">产业链图谱</a><a href="#simulator">冲击模拟器</a><a href="#divergence">背离看板</a><a href="#debate">多空辩论</a><a href="#params">参数库</a><a href="#workflow">工作流</a>
 <a class="btn" href="assets/ChainScope_{esc(week)}.pdf">下载周报 PDF</a>
 </div></nav>
 
@@ -186,64 +219,89 @@ def build(week: str) -> None:
 <div class="card"><div class="num">{len(params)}</div><div class="lbl">溯源价值量参数</div></div>
 </div>
 <div class="workspaces">
-<a class="ws" href="#chain"><span class="idx">01 价值结构</span><b>产业链图谱</b>节点、标的与价值量权重依据</a>
-<a class="ws" href="#divergence"><span class="idx">02 价格 vs 模型</span><b>背离看板</b>{flagged_n} 个节点残差 ≥5pp 触发</a>
-<a class="ws" href="#debate"><span class="idx">03 辩证观点</span><b>多空辩论</b>Neocloud：超跌出清 vs 信用重定价</a>
-<a class="ws" href="#params"><span class="idx">04 参数地基</span><b>价值量参数库</b>来源、置信度与变更日志</a>
+<a class="ws" href="#chain"><span class="idx">01 价值结构</span><b>产业链图谱</b>点击节点查看成分股与传导关系</a>
+<a class="ws" href="#simulator"><span class="idx">02 交互测算</span><b>冲击传导模拟器</b>拖动滑块实时推演链上弹性</a>
+<a class="ws" href="#divergence"><span class="idx">03 价格 vs 模型</span><b>背离看板</b>{flagged_n} 个节点残差 ≥5pp 触发</a>
+<a class="ws" href="#debate"><span class="idx">04 辩证观点</span><b>多空辩论</b>Neocloud：超跌出清 vs 信用重定价</a>
+<a class="ws" href="#params"><span class="idx">05 参数地基</span><b>价值量参数库</b>来源、置信度与变更日志</a>
+<a class="ws" href="#workflow"><span class="idx">06 透明可审计</span><b>工作流回放</b>逐步查看 agent 输入输出与打回记录</a>
 </div>
 </header>
 
 <section id="chain"><div class="wrap">
-<h2>01 · AI 算力链价值量图谱</h2>
-<p class="sub">语义：边 value_share = 下游节点单位支出中流向该上游环节的比例；差额为未建模 residual。数值为示意性估计，逐条附依据。</p>
+<h2>01 · AI 算力链价值量图谱（可点击）</h2>
+<p class="sub">点击任意节点查看成分股、窗口期表现、上下游价值量权重与关联事件。边 value_share = 下游节点单位支出中流向该上游环节的比例。</p>
 <div class="svgbox">{render_chain_svg(nodes, edges)}</div>
+<div id="node-detail" class="panel"></div>
 <table><thead><tr><th>传导边</th><th>权重</th><th>置信度</th><th>依据</th></tr></thead><tbody>{edge_rows}</tbody></table>
 </div></section>
 
+<section id="simulator"><div class="wrap">
+<h2>02 · 冲击传导模拟器（实时计算）</h2>
+<p class="sub">在浏览器中运行与 <code>src/calc/propagation.py</code> 完全一致的 BFS 权重连乘算法（跨语言一致性由测试保证）：设定冲击源与幅度，实时推演链上各环节的弹性。</p>
+<div class="panel">
+<div class="controls">
+<div><label for="sim-origin">冲击起点节点</label><select id="sim-origin"></select></div>
+<div><label for="sim-shock">冲击幅度（%）</label><input type="range" id="sim-shock" min="-30" max="30" value="10" step="1"></div>
+<div><label for="sim-hops">最大传导跳数</label><select id="sim-hops"><option value="1">1 跳</option><option value="2" selected>2 跳</option><option value="3">3 跳</option></select></div>
+<div><label for="sim-minw">单条边权重截断</label><select id="sim-minw"><option value="0">0%（全保留）</option><option value="0.01" selected>1%（默认）</option><option value="0.05">5%</option></select></div>
+</div>
+<div style="margin-top:8px;font-weight:700;color:var(--blue)">当前冲击：<span id="sim-shock-val">+10.00%</span></div>
+<div id="sim-output"></div>
+</div>
+</div></section>
+
 <section id="divergence"><div class="wrap">
-<h2>02 · 背离检测看板</h2>
-<p class="sub">以窗口期 GPU 实际涨跌幅（-18.19%）为锚，沿链传导得到各节点“可解释涨幅”；残差 ≥5pp 由控制器规则自动触发多空辩论。</p>
+<h2>03 · 背离检测看板</h2>
+<p class="sub">以 GPU 实际涨跌幅为锚，沿链传导得到各节点“可解释涨幅”；残差 ≥5pp 由控制器规则自动触发多空辩论。行情窗口：{esc(div_window)}。</p>
 <img src="assets/divergence.png" alt="窗口期价格 vs 模型可解释涨幅" style="width:100%;max-width:680px;background:#fff;border:1px solid var(--rule);border-radius:6px">
 <table><thead><tr><th>节点</th><th>实际</th><th>模型可解释</th><th>残差</th><th>触发</th></tr></thead><tbody>{div_rows}</tbody></table>
 </div></section>
 
 <section id="debate"><div class="wrap">
-<h2>03 · 焦点辩论：Neocloud（GPU 云）</h2>
+<h2>04 · 焦点辩论：Neocloud（GPU 云）</h2>
 <p class="sub">触发依据：残差 -18.08pp（全链最大）。双方各引独立来源，引用参数编号，并诚实披露本方最脆弱环节。</p>
 <div class="debate">{side_card(bull, "bull", "多方 · Bull")}{side_card(bear, "bear", "空方 · Bear")}</div>
 </div></section>
 
 <section id="params"><div class="wrap">
-<h2>04 · 价值量参数库</h2>
+<h2>05 · 价值量参数库</h2>
 <p class="sub">维护规则：Curator Agent 只提议 diff，Owner 批准后由 <code>apply_diff.py</code> 落库；changelog 只追加不删除。</p>
-<input type="search" placeholder="检索参数编号 / 名称 / 来源…" oninput="filterParams(this.value)">
+<input type="search" id="param-search" placeholder="检索参数编号 / 名称 / 来源…">
 <table id="param-table"><thead><tr><th>ID</th><th>含义</th><th>数值</th><th>单位</th><th>类型/置信度</th><th>来源</th><th>日志</th></tr></thead><tbody>{param_rows}</tbody></table>
 </div></section>
 
 <section id="workflow"><div class="wrap">
-<h2>05 · 工作流、质量门与验证</h2>
-<p class="sub">控制器规则（{esc(week)}）：materiality ≥ {triggers['rules']['materiality_min']} 或背离残差 ≥ {triggers['rules']['divergence_threshold_pp']}pp → 触发辩论；Owner 批准后才可落库与发布。</p>
+<h2>06 · Agent 工作流逐步回放</h2>
+<p class="sub">点击步骤查看 2026-W50 真实运行的输入、规则判定、质量门与 Owner 审阅记录。运行归档见 <code>output/runs/{esc(week)}/</code>。</p>
 <div class="cards">
 <div class="card"><div class="num">{n_ok}/{n_all}</div><div class="lbl">确定性质量门通过</div></div>
-<div class="card"><div class="num">41</div><div class="lbl">单元与回放测试通过</div></div>
+<div class="card"><div class="num">44</div><div class="lbl">单元 / 回放 / 一致性测试</div></div>
 <div class="card"><div class="num">{esc(approval['status'])}</div><div class="lbl">Owner 状态（{esc(approval['approved_date'])}）</div></div>
 </div>
-<pre>Monitor (agent) → 触发判定 (规则) → propagation/divergence (确定性引擎)
-     → Bull / Bear (agent) → QC 质量门 (规则) → Editor (agent) → Owner 批准 → PDF / 站点</pre>
-<p>验证证据：<code>output/runs/{esc(week)}/</code> 完整留痕，重跑 MD5 逐字节一致；Owner 首轮审阅 10 项意见与修正对照见 <code>docs/reviews/2026-12-10-owner-review.md</code>。</p>
+<div class="stepper">
+<button class="step-btn active" data-step="step-1">1 Monitor</button>
+<button class="step-btn" data-step="step-2">2 触发判定</button>
+<button class="step-btn" data-step="step-3">3 引擎测算</button>
+<button class="step-btn" data-step="step-4">4 多空辩论</button>
+<button class="step-btn" data-step="step-5">5 QC 质量门</button>
+<button class="step-btn" data-step="step-6">6 Owner 审阅</button>
+</div>
+<div id="step-1" class="panel step-panel active"><div class="step-body"></div></div>
+<div id="step-2" class="panel step-panel"><div class="step-body"></div></div>
+<div id="step-3" class="panel step-panel"><div class="step-body"><p>所有算术集中在 <code>src/calc/</code>（传导、背离、参数落库），agent 只引用不重算。详见第 02 节模拟器与第 03 节背离看板。</p></div></div>
+<div id="step-4" class="panel step-panel"><div class="step-body"></div></div>
+<div id="step-5" class="panel step-panel"><div class="step-body"></div></div>
+<div id="step-6" class="panel step-panel"><div class="step-body"></div></div>
+<p class="muted">自动刷新说明：仓库内置 <code>.github/workflows/refresh.yml</code>（默认仅手动触发），只运行行情抓取与确定性 Python 计算，不调用大模型、不消耗模型 token。</p>
 </div></section>
 
 <footer><div class="wrap">
 <b>数据边界与免责声明：</b>所有数据来自公开渠道（Yahoo Finance、公司公告与公开报道）；链图权重与参数含示意性估计，逐条标注来源与置信度。本站点为研究基础设施原型，不构成投资建议。
 </div></footer>
-<script>
-function filterParams(q){{
-  q=q.trim().toLowerCase();
-  document.querySelectorAll('#param-table tbody tr').forEach(r=>{{
-    r.style.display=r.innerText.toLowerCase().includes(q)?'':'none';
-  }});
-}}
-</script>
+<script src="assets/data.js"></script>
+<script src="assets/sim.js"></script>
+<script src="assets/app.js"></script>
 </body></html>
 """
     out = SITE_DIR / "index.html"
