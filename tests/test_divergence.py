@@ -56,6 +56,18 @@ class TestDivergenceReport(unittest.TestCase):
         rows = divergence_report(TOY_GRAPH, SNAPSHOT, "gpu")
         self.assertEqual(rows[0].node_id, "idle")
 
+    def test_residual_matches_displayed_components(self):
+        """残差须由已舍入的展示值相减（HBM 0.17 - (-3.27) = 3.44，而非全精度算完再舍入）。"""
+        snap = {
+            "G1": {"pct_change": "10.0"},
+            "G2": {"pct_change": "10.0"},
+            "H1": {"pct_change": "4.635"},
+            "X1": {"pct_change": "-8.0"},
+        }
+        rows = divergence_report(TOY_GRAPH, snap, "gpu")
+        for r in rows:
+            self.assertAlmostEqual(r.residual_pp, round(r.actual_pct - r.explained_pct, 2), places=6)
+
     def test_unknown_origin_raises(self):
         with self.assertRaises(ValueError):
             divergence_report(TOY_GRAPH, SNAPSHOT, "zzz")

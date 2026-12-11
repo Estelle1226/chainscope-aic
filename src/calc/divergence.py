@@ -77,13 +77,15 @@ def divergence_report(
     rows = []
     for node_id, act in actual.items():
         exp = explained.get(node_id, 0.0)
-        residual = act - exp
+        # 舍入口径：残差由展示值（已舍入）相减，保证表格自洽（0.17-(-3.27)=3.44 而非 3.45）
+        act_r, exp_r = round(act, 2), round(exp, 2)
+        residual = round(act_r - exp_r, 2)
         rows.append(DivergenceRow(
             node_id=node_id,
             node_name=names[node_id],
-            actual_pct=round(act, 2),
-            explained_pct=round(exp, 2),
-            residual_pp=round(residual, 2),
+            actual_pct=act_r,
+            explained_pct=exp_r,
+            residual_pp=residual,
             flagged=abs(residual) >= threshold_pp,
             n_tickers=counts[node_id],
         ))
