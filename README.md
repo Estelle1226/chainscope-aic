@@ -43,6 +43,9 @@ python -m unittest discover tests -v
 # 6. 周度工作流（控制器编排：Monitor -> 触发 -> 引擎 -> 辩论 -> 质检 -> 成稿）
 python src/run_weekly.py            # 产物缺失时抛 PendingAgentInput 等待 agent 执行
 python src/run_weekly.py            # agent 写回 JSON 后重跑进入下一阶段（可回放）
+
+# 7. 渲染正式 PDF 报告（需 Owner 批准记录 approval.json + TeXLive + xelatex）
+python src/report/build_report.py   # 输出 output/ChainScope_2026-W50.pdf
 ```
 
 ## 文件导览
@@ -69,7 +72,9 @@ chainscope/
 │   ├── agents/                # agent 角色契约（dataclass；判断力经 backend 交接）
 │   ├── backends.py            # JsonFileBackend：agent 输出=JSON 文件，缺则抛 PendingAgentInput
 │   ├── run_weekly.py          # 周度管线编排器（控制器规则：触发/质检/落盘）
-│   └── report/                # 报告生成（后续迭代实现）
+│   └── report/                # 报告生成：build_report.py（表格+PDF）与 plots.py（图表）
+├── report/                    # LaTeX 报告源码（main.tex + sections/，latex skill 模板）
+├── output/                    # 交付物：周报草稿(.md)、正式报告(.pdf)、图表/表格、runs/ 归档
 ├── prompts/                   # 各 agent 角色的 prompt 定义
 ├── skills/chainscope-curator/ # 项目 skill：参数策展标准流程与红线
 ├── examples/                  # 审批流 batch 示例（含已批准的 P010 拆分）

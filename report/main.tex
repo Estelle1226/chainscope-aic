@@ -1,0 +1,133 @@
+% ChainScope W50 链上监测周报 — 基于 latex skill 的 A4 中文金融备忘录模板
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=18mm,footskip=9mm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \PackageError{chainscope-report}{This report requires XeLaTeX (--engine xelatex)}{}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyreheros}[Extension=.otf,
+    UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\fi
+\newif\ifChineseMemo
+\ChineseMemotrue
+\ifChineseMemo
+  \usepackage[UTF8,fontset=fandol]{ctex}
+  \renewcommand{\familydefault}{\sfdefault}
+\fi
+\usepackage{booktabs,graphicx,xcolor,caption,xurl,fancyhdr,array}
+\definecolor{MemoBlue}{HTML}{203E70}
+\definecolor{MemoRule}{HTML}{B9C8DF}
+\usepackage[colorlinks=true,linkcolor=MemoBlue,urlcolor=MemoBlue]{hyperref}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+\newcommand{\ReportTitle}{AI 算力链：贴现率冲击与基本面裂缝}
+\newcommand{\ReportType}{链上监测周报 · 2026-W50}
+\newcommand{\ReportDate}{2026-12-11}
+\newcommand{\DataDate}{2026-12-10}
+\newcommand{\ReportScope}{数据窗口 2026-11-10 至 2026-12-10（Yahoo 快照）· 事件窗口 2026-10-20 至 2026-12-10 · 币种 USD}
+\newcommand{\TeamName}{ChainScope 链视研究}
+\newcommand{\DeskName}{科技权益研究副驾}
+\newcommand{\ReportAuthor}{李雨晴（EMF27E020）}
+\newcommand{\Coverage}{AI 算力链 10 节点 / 29 只成分股}
+\newcommand{\KeyFinding}{核心判断：窗口期下跌主因是宏观贴现率冲击与 AI 融资重估，而非黄仁勋治理危机（11/23 复职已闭环）；HBM 是唯一正残差环节（+3.44pp），Neocloud 残差 -18.08pp 触发多空辩论。}
+\fancyfoot[L]{\scriptsize\TeamName}
+\fancyfoot[R]{\scriptsize\ReportType}
+
+\begin{document}
+\begin{minipage}[t]{0.70\textwidth}
+\vspace{0pt}
+{\small\ReportDate}\par\medskip
+{\color{MemoBlue}\hrule height 0.5pt}\smallskip
+{\large\ReportType}\par
+{\LARGE\bfseries\ReportTitle}\par\medskip
+{\small\ReportScope}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\textwidth}
+\vspace{0pt}\raggedleft
+\colorbox{MemoBlue}{\parbox[c][19mm][c]{0.86\linewidth}{\centering\color{white}\bfseries\TeamName}}\par\medskip
+{\small\DeskName}
+\end{minipage}
+\par\bigskip
+{\color{MemoBlue}\hrule height 0.5pt}\medskip
+{\large\KeyFinding}\par\bigskip
+
+\begin{minipage}[t]{0.60\textwidth}
+\vspace{0pt}\raggedright
+\setlength{\parskip}{4pt}
+\textbf{范围与问题}\par
+科技赛道缺乏干净可比公司，估值逻辑沿产业链纵向传导。本周报回答两个问题：窗口期全链下跌中，哪些节点跌幅能被链上传导解释？最大背离环节 Neocloud（-18.08pp）是超跌出清还是信用重定价？\par
+
+\textbf{发现}\par
+1. 宏观为主因：12/9 美联储加息（事前定价约 95\%）贯穿窗口；黄仁勋 11/12 辞职、11/23 复职当日 NVDA +31\%，治理冲击已闭环；CoreWeave 11/20 跌破发行价后，12 月新发 Meta 担保贷款以 7\%-7.5\% 获两倍认购，信用压力缓解。\par
+2. 传导与背离：以窗口期 GPU 实际 -18.19\% 为锚，模型解释代工/CoWoS 约 -5.46\%（残差 -8.42pp）；Neocloud 与 GPU 无直接传导边，-18.08\% 跌幅全由自身信用/利率逻辑驱动。\par
+3. 逆势一致性：HBM 在 SK 海力士 Q3 营业利润率约 80\% 支撑下实际 +0.17\%，残差 +3.44pp。\par
+
+\textbf{多空结论}\par
+多方认为融资窗口重开（新发贷款 7\%-7.5\% + 提价 + 云厂 capex 未下修）；空方认为高杠杆重定价未完（窗口期仍跌 18\%、加息抬升存量浮动利率支出）。双方 caveats 收敛于三项可跟踪数据：续约率与租金实现价、存量浮动利率利差、2027 capex 指引。\par
+
+\textbf{风险与局限}\par
+链图权重与 capex 参数多为 estimate/low 置信度；传导为线性近似；neocloud 无 GPU 上游反向边，模型可解释值为 0 属模型边界而非基本面无关联。行情为未复权收盘，未含股息。
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\textwidth}
+\vspace{0pt}\small
+\input{sections/tables.tex}
+\medskip
+\input{sections/figures.tex}
+\end{minipage}
+\par\vfill
+
+{\color{MemoRule}\hrule height 0.4pt}\medskip
+\begin{minipage}[t]{0.33\textwidth}
+\vspace{0pt}\small
+\setlength{\parskip}{3pt}
+\textbf{PREPARED BY}\par\ReportAuthor\par\TeamName\par
+\medskip\textbf{COVERAGE}\par\Coverage\par
+\medskip\textbf{STATUS}\par Owner 已批准发布（2026-12-11）
+\end{minipage}\hfill
+\begin{minipage}[t]{0.63\textwidth}
+\vspace{0pt}\footnotesize
+\setlength{\parskip}{3pt}
+\textbf{Sources and dates.} 行情：Yahoo Finance 快照（\path{data/market/price_snapshot.csv}，29 票全部成功，截至 \DataDate）。事件与参数：\path{data/events/feed_2026-W50.json}（thevccorner、dealroom、tikr、beincrypto、siliconlien、insidedeeptech、usd.ai、kr-inside、etf.com 等公开报道）；参数库 \path{data/chain/parameters.yaml}。\par
+\textbf{Checks.} 25 项单元测试全绿（传导/审批流/背离/回放/报告）；本运行两次重跑 MD5 逐字节一致；质量门三项（来源 $\ge$3、参数存在、无投资建议措辞）全过。首轮 Owner 审阅 10 项意见已全部修正（\path{docs/reviews/2026-12-10-owner-review.md}）。\par
+\textbf{Preparation.} ChainScope 控制器编排 Monitor、Bull/Bear、Editor 四类 agent；全部算术由确定性引擎 \path{src/calc/propagation.py} 与 \path{divergence.py} 完成；PDF 由 \path{src/report/build_report.py} 生成。
+\end{minipage}
+
+\newpage
+\section*{1. 背离检测明细：窗口期实际 vs 模型可解释涨幅}
+{\footnotesize 口径：以 GPU 节点窗口期实际涨跌幅（-18.19\%）为冲击输入，经 \path{propagate_shock} 按价值量权重沿边连乘（截断阈值 1\%）；残差 = 已舍入实际值 $-$ 已舍入可解释值，残差 $\ge$ 5pp 触发多空辩论候选。\par}
+\bigskip
+{\captionof{table}{AI 算力链背离检测（窗口期 2026-11-10 至 2026-12-10，单位：\% / pp）}\label{tab:divergence}}
+\input{../output/tables/divergence.tex}
+
+\bigskip
+\section*{2. 事件回顾（Monitor Agent 结构化输出）}
+{\footnotesize 按日期倒序；重大性 $\ge$4 进入触发候选。E01 宏观事件按传导通道拆分为 gpu（贴现率）与 neocloud（浮动利率再融资）两条。\par}
+\bigskip
+{\captionof{table}{2026-W50 事件清单（事件窗口 2026-10-20 至 2026-12-10）}\label{tab:events}}
+\input{../output/tables/events.tex}
+
+\newpage
+\section*{3. 焦点辩论：Neocloud——超跌出清 vs 信用重定价}
+{\footnotesize 触发依据：残差 -18.08pp（全链最大）。双方论据均引用引擎快照，不自行计算；风险栏为各方自认的最脆弱环节。\par}
+\bigskip
+{\captionof{table}{多空双方 brief 对照}\label{tab:debate}}
+{\footnotesize
+\renewcommand{\arraystretch}{1.06}
+\input{../output/tables/debate.tex}\par}
+
+\bigskip
+\section*{4. 参数变更、质量门与审批}
+\textbf{本期参数变更：}（1）Batch C2026-1210-01（apply\_diff 落库）：P010 云厂 capex 拆分为 P010A-D（MSFT 110 / GOOGL 95 / AMZN 95 / META 80，\$bn，estimate/low），P010 保留为派生校验值，合计一致性由单元测试保证；（2）新增 P016 = 0.0725（press/medium）：CoreWeave 近期 Meta 担保 GPU 抵押贷收益率（区间 7\%-7.5\%），与 2025 下半年约 9\% 旧口径区分。\par
+\medskip
+\textbf{质量门：}来源数量 $\ge$3（多方 4 / 空方 4）通过；参数引用存在通过；无评级、目标价、买卖建议措辞通过（详见 \path{output/runs/2026-W50/qc/qc_report.json}）。\par
+\medskip
+\textbf{发布审批：}李雨晴（EMF27E020）已于 2026-12-11 批准发布（\path{output/runs/2026-W50/approval.json}）。本报告为研究基础设施输出，不构成投资建议。
+\end{document}
