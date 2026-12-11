@@ -50,7 +50,7 @@ python src/run_weekly.py            # agent 写回 JSON 后重跑进入下一阶
 # 7. 渲染正式 PDF 报告（需 Owner 批准记录 approval.json + TeXLive + xelatex）
 python src/report/build_report.py   # 输出 output/ChainScope_2026-W50.pdf
 
-# 8. 生成静态展示站点（GitHub Pages 就绪，输出 site/）
+# 8. 生成静态展示站点（输出 docs/，GitHub Pages 选 main + /docs）
 python src/site/build_site.py
 ```
 
@@ -78,9 +78,9 @@ chainscope/
 │   ├── agents/                # agent 角色契约（dataclass；判断力经 backend 交接）
 │   ├── backends.py            # JsonFileBackend：agent 输出=JSON 文件，缺则抛 PendingAgentInput
 │   ├── run_weekly.py          # 周度管线编排器（控制器规则：触发/质检/落盘）
-│   ├── site/build_site.py     # 静态展示站点生成器（GitHub Pages）
+│   ├── site/build_site.py     # 静态展示站点生成器（输出 docs/，GitHub Pages）
 │   └── report/                # 报告生成：build_report.py（表格+PDF）与 plots.py（图表）
-├── site/                      # 生成的静态站点（index.html + assets/）
+├── docs/                      # 设计文档 + GitHub Pages 站点（index.html + assets/）
 ├── report/                    # LaTeX 报告源码（main.tex + sections/，latex skill 模板）
 ├── output/                    # 交付物：周报草稿(.md)、正式报告(.pdf)、图表/表格、runs/ 归档
 ├── prompts/                   # 各 agent 角色的 prompt 定义
@@ -94,11 +94,12 @@ chainscope/
 
 ## GitHub Pages 部署（展示站点）
 
-`site/` 由 `python src/site/build_site.py` 从真实数据生成，无需手工维护内容：
+`docs/` 下的站点文件由 `python src/site/build_site.py` 从真实数据生成，无需手工维护内容（`docs/` 同时保留设计文档 `*.md`）：
 
-1. 在 GitHub 新建公开仓库并推送 `main` 分支；
-2. 仓库 Settings → Pages → Build and deployment 选 **Deploy from a branch**；
-3. Branch 选 `main`、目录选 **`/site`**（或把 `site/` 内容发布到 Pages），保存后获得 `https://<用户名>.github.io/<仓库名>/` 链接。
+1. 推送 `main` 分支到 GitHub；
+2. 仓库 **Settings → Pages** → Source 选 **Deploy from a branch**；
+3. Branch 选 `main`，文件夹选 **`/docs`**，点 Save（含 `.nojekyll`，跳过 Jekyll 处理）；
+4. 约 1 分钟后访问 `https://estelle1226.github.io/chainscope-aic/`。
 
 ## 数据边界与免责声明
 

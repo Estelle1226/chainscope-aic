@@ -1,8 +1,9 @@
-"""静态站点生成器：把链图、参数库、W50 运行归档渲染为 GitHub Pages 就绪的 site/。
+"""静态站点生成器：把链图、参数库、W50 运行归档渲染为 GitHub Pages 就绪的 docs/。
 
-零外部模板依赖（标准库 string/html），输出：
-  site/index.html, site/assets/style.css, site/assets/divergence.png, site/.nojekyll
-数据全部来自 data/ 与 output/runs/<week>/，不手抄数字；部署见 README。
+零外部模板依赖（标准库 html），输出：
+  docs/index.html, docs/assets/style.css, docs/assets/divergence.png,
+  docs/assets/ChainScope_<week>.pdf, docs/.nojekyll
+docs/ 同时保留设计文档（*.md）；GitHub Pages 选 main + /docs 即可发布。
 用法：python src/site/build_site.py [--week 2026-W50]
 """
 from __future__ import annotations
@@ -19,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-SITE_DIR = ROOT / "site"
+SITE_DIR = ROOT / "docs"
 OUT_DIR = ROOT / "output"
 
 CSS = """
@@ -112,6 +113,7 @@ def build(week: str) -> None:
 
     (SITE_DIR / "assets").mkdir(parents=True, exist_ok=True)
     shutil.copy2(OUT_DIR / "figures/divergence.png", SITE_DIR / "assets/divergence.png")
+    shutil.copy2(OUT_DIR / f"ChainScope_{week}.pdf", SITE_DIR / f"assets/ChainScope_{week}.pdf")
     (SITE_DIR / ".nojekyll").write_text("", encoding="utf-8")
     (SITE_DIR / "assets/style.css").write_text(CSS.strip() + "\n", encoding="utf-8")
 
@@ -169,7 +171,7 @@ def build(week: str) -> None:
 <nav><div class="wrap">
 <a class="brand" href="#top">ChainScope 链视研究</a>
 <a href="#chain">产业链图谱</a><a href="#divergence">背离看板</a><a href="#debate">多空辩论</a><a href="#params">参数库</a><a href="#workflow">工作流与验证</a>
-<a class="btn" href="../output/ChainScope_{esc(week)}.pdf">下载周报 PDF</a>
+<a class="btn" href="assets/ChainScope_{esc(week)}.pdf">下载周报 PDF</a>
 </div></nav>
 
 <header class="wrap" id="top" style="padding-top:44px">

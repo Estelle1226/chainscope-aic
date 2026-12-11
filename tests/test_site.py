@@ -14,13 +14,14 @@ class TestSiteBuild(unittest.TestCase):
         cls.html = (SITE_DIR / "index.html").read_text(encoding="utf-8")
 
     def test_required_files_exist(self):
-        for rel in ("index.html", ".nojekyll", "assets/style.css", "assets/divergence.png"):
+        for rel in ("index.html", ".nojekyll", "assets/style.css", "assets/divergence.png",
+                    "assets/ChainScope_2026-W50.pdf"):
             self.assertTrue((SITE_DIR / rel).exists(), f"missing {rel}")
 
     def test_all_local_asset_references_resolve(self):
         refs = re.findall(r'(?:src|href)="([^"]+)"', self.html)
         local = [r for r in refs if not r.startswith(("http", "#"))]
-        expected = {"assets/style.css", "assets/divergence.png", "../output/ChainScope_2026-W50.pdf"}
+        expected = {"assets/style.css", "assets/divergence.png", "assets/ChainScope_2026-W50.pdf"}
         self.assertTrue(expected.issubset(set(local)))
         for r in local:
             self.assertTrue((SITE_DIR / r).resolve().exists(), f"broken local ref: {r}")
