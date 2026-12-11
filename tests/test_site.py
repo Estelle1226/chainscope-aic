@@ -20,7 +20,8 @@ class TestSiteBuild(unittest.TestCase):
     def test_all_local_asset_references_resolve(self):
         refs = re.findall(r'(?:src|href)="([^"]+)"', self.html)
         local = [r for r in refs if not r.startswith(("http", "#"))]
-        self.assertGreaterEqual(len(local), 4)
+        expected = {"assets/style.css", "assets/divergence.png", "../output/ChainScope_2026-W50.pdf"}
+        self.assertTrue(expected.issubset(set(local)))
         for r in local:
             self.assertTrue((SITE_DIR / r).resolve().exists(), f"broken local ref: {r}")
 
