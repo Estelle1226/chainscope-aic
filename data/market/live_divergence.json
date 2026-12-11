@@ -1,0 +1,86 @@
+{
+  "window_label": "latest 1mo snapshot",
+  "fetched_at": "2026-12-10T07:12:41+00:00",
+  "rows": [
+    {
+      "node_id": "neocloud",
+      "node_name": "Neocloud（GPU 云）",
+      "actual_pct": -18.08,
+      "explained_pct": 0.0,
+      "residual_pp": -18.08,
+      "flagged": true
+    },
+    {
+      "node_id": "odm",
+      "node_name": "服务器 ODM / 整机",
+      "actual_pct": -8.43,
+      "explained_pct": 0.0,
+      "residual_pp": -8.43,
+      "flagged": true
+    },
+    {
+      "node_id": "foundry",
+      "node_name": "先进制程 + CoWoS 封装",
+      "actual_pct": -13.88,
+      "explained_pct": -5.46,
+      "residual_pp": -8.42,
+      "flagged": true
+    },
+    {
+      "node_id": "power_cooling",
+      "node_name": "电力与散热",
+      "actual_pct": -7.17,
+      "explained_pct": 0.0,
+      "residual_pp": -7.17,
+      "flagged": true
+    },
+    {
+      "node_id": "networking",
+      "node_name": "网络芯片（交换/互连）",
+      "actual_pct": -5.38,
+      "explained_pct": 0.0,
+      "residual_pp": -5.38,
+      "flagged": true
+    },
+    {
+      "node_id": "apps",
+      "node_name": "AI 应用与模型",
+      "actual_pct": -4.8,
+      "explained_pct": 0.0,
+      "residual_pp": -4.8,
+      "flagged": false
+    },
+    {
+      "node_id": "hyperscalers",
+      "node_name": "超大规模云厂（自建+出租）",
+      "actual_pct": -4.8,
+      "explained_pct": 0.0,
+      "residual_pp": -4.8,
+      "flagged": false
+    },
+    {
+      "node_id": "hbm",
+      "node_name": "HBM 存储",
+      "actual_pct": 0.17,
+      "explained_pct": -3.27,
+      "residual_pp": 3.44,
+      "flagged": false
+    },
+    {
+      "node_id": "optical",
+      "node_name": "光模块",
+      "actual_pct": -0.9,
+      "explained_pct": 0.0,
+      "residual_pp": -0.9,
+      "flagged": false
+    },
+    {
+      "node_id": "gpu",
+      "node_name": "GPU / 加速卡",
+      "actual_pct": -18.19,
+      "explained_pct": -18.19,
+      "residual_pp": 0.0,
+      "flagged": false
+    }
+  ]
+}

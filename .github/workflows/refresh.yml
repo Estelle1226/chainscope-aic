@@ -1,0 +1,53 @@
+# ChainScope 行情与背离看板刷新
+# 成本说明：全程仅运行确定性 Python 脚本（Yahoo 行情 -> 背离重算 -> 站点生成），
+# 不调用任何大模型 API，不消耗模型 token；公开仓库 Actions 在免费额度内。
+# 默认仅手动触发（workflow_dispatch），不产生后台自动运行。
+# 若 Owner 希望每周一 08:00（北京时间）自动刷新，取消下方 schedule 两行注释即可。
+name: refresh-chainscope
+
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: "0 0 * * 1"
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install pyyaml matplotlib
+
+      - name: Fetch latest market snapshot
+        run: python src/data/fetch_prices.py
+
+      - name: Recompute live divergence
+        run: python src/calc/divergence.py --save-live
+
+      - name: Rebuild static site
+        run: python src/site/build_site.py
+
+      - name: Verify unit tests
+        run: python -m unittest discover tests
+
+      - name: Commit updated snapshot and site if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/market docs output/figures
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "chore: refresh market snapshot and site [skip ci]"
+            git push
+          fi

@@ -20,7 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # 允许以脚本方式运行
 
-from src.calc.propagation import propagate_shock
+from src.calc.propagation import load_graph, propagate_shock
 
 ROOT = Path(__file__).resolve().parents[2]
 SNAPSHOT_PATH = ROOT / "data" / "market" / "price_snapshot.csv"
@@ -93,8 +93,6 @@ def divergence_report(
 
 
 def demo() -> None:
-    from src.calc.propagation import load_graph
-
     graph = load_graph()
     snapshot = load_snapshot()
     print("=== ChainScope 背离检测 demo（锚点：gpu 节点实际涨幅）===\n")
@@ -105,5 +103,37 @@ def demo() -> None:
               f"{r.residual_pp:>9.2f}  {mark}  (n={r.n_tickers})")
 
 
+def save_live(graph: dict) -> Path:
+    """供定时/手动刷新流程调用：用最新快照重算背离并原子落盘（不改动已批准的周报归档）。"""
+    import json
+
+    import yaml
+
+    cfg = yaml.safe_load((ROOT / "data" / "run_config.yaml").read_text(encoding="utf-8"))
+    meta_path = ROOT / "data" / "market" / "price_snapshot.meta.json"
+    meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+    rows = divergence_report(
+        graph, load_snapshot(), cfg["triggers"]["divergence_origin"],
+        threshold_pp=cfg["triggers"]["divergence_threshold_pp"],
+    )
+    payload = {
+        "window_label": meta.get("window_label", "latest 1mo snapshot"),
+        "fetched_at": meta.get("fetched_at"),
+        "rows": [
+            {"node_id": r.node_id, "node_name": r.node_name, "actual_pct": r.actual_pct,
+             "explained_pct": r.explained_pct, "residual_pp": r.residual_pp, "flagged": r.flagged}
+            for r in rows
+        ],
+    }
+    target = ROOT / "data" / "market" / "live_divergence.json"
+    tmp = target.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(target)
+    return target
+
+
 if __name__ == "__main__":
-    demo()
+    if "--save-live" in sys.argv:
+        print(f"saved -> {save_live(load_graph()).relative_to(ROOT)}")
+    else:
+        demo()

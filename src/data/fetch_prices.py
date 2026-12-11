@@ -78,6 +78,7 @@ def main() -> None:
         "source": "Yahoo Finance chart API (query1.finance.yahoo.com)",
         "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "window": "1mo, daily close",
+        "window_label": f"{min(r['first_date'] for r in rows)} 至 {max(r['last_date'] for r in rows)}" if rows else "",
         "ok": sum(1 for v in status.values() if v == "ok"),
         "fail": sum(1 for v in status.values() if v != "ok"),
         "status": status,

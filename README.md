@@ -92,14 +92,12 @@ chainscope/
 └── tests/                     # 单元测试（传导/审批流/背离/管线回放）
 ```
 
-## GitHub Pages 部署（展示站点）
+## GitHub Pages 与自动刷新（展示站点）
 
-`docs/` 下的站点文件由 `python src/site/build_site.py` 从真实数据生成，无需手工维护内容（`docs/` 同时保留设计文档 `*.md`）：
+`docs/` 下的站点文件由 `python src/site/build_site.py` 从真实数据生成，包含：可点击产业链图谱、实时冲击传导模拟器（JS 与 Python 引擎跨语言一致性由测试保证）、背离看板、多空卡片、可检索参数库、工作流逐步回放器。
 
-1. 推送 `main` 分支到 GitHub；
-2. 仓库 **Settings → Pages** → Source 选 **Deploy from a branch**；
-3. Branch 选 `main`，文件夹选 **`/docs`**，点 Save（含 `.nojekyll`，跳过 Jekyll 处理）；
-4. 约 1 分钟后访问 `https://estelle1226.github.io/chainscope-aic/`。
+- **Pages 发布**：仓库 **Settings → Pages** → **Deploy from a branch** → `main` + `/docs`；
+- **手动/定时刷新**：`.github/workflows/refresh.yml` 默认**仅手动触发**（Actions → `refresh-chainscope` → **Run workflow**），只运行行情抓取与确定性 Python 计算，**不调用大模型、不消耗模型 token**；如需每周一自动刷新，取消文件内 `schedule` 两行注释即可。
 
 ## 数据边界与免责声明
 
