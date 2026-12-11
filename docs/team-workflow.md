@@ -87,11 +87,11 @@
 
 **2026-W50 完整运行**（`output/runs/2026-W50/`，可回放）：
 
-1. **Monitor**：8 条原始事件 → 9 条结构化事件（1 条宏观事件拆至 gpu/neocloud 双节点），重大性 ≥4 共 5 条；
-2. **触发（控制器规则）**：事件触发 5 条 + 背离触发 5 条（残差 ≥5pp）；`debate.topic_node=auto` 按规则选中残差绝对值最大的 **neocloud（-18.08pp）** 为辩论主题；
+1. **Monitor**：10 条原始事件 → 10 条结构化事件（1 条宏观事件拆至 gpu/neocloud 双节点），重大性 ≥4 共 6 条；
+2. **触发（控制器规则）**：事件触发 6 条 + 背离触发 5 条（残差 ≥5pp）；`debate.topic_node=auto` 按规则选中残差绝对值最大的 **neocloud（-18.08pp）** 为辩论主题；
 3. **辩论**：Bull/Bear 双方 brief 各 4 条独立来源，均引用引擎快照与参数编号；
 4. **质量门（确定性）**：来源数 / 参数引用存在 / 违禁措辞三项全过（见 `qc/qc_report.json`）；任一不过即 exit 3 打回；
-5. **成稿**：`report.md` + 草稿 `output/ChainScope_2026-W50_draft.md`，含 Owner 审批栏（待批准）；
-6. **回放验证**：管线重跑产物 MD5 逐字节一致（`tests/test_run_weekly.py` 固化此验证，24 项测试全绿）。
+5. **成稿与 Owner 审阅**：`report.md` + 草稿 `output/ChainScope_2026-W50_draft.md`。v1 经 Owner 审阅提出 10 项事实/口径/措辞意见（`docs/reviews/2026-12-10-owner-review.md`），修正 feed 与三份 agent 输出、补充 P016 参数、修复残差舍入口径后重跑为 v2（当前仍为待批准状态）；
+6. **回放验证**：管线重跑产物 MD5 逐字节一致（`tests/test_run_weekly.py` 固化此验证，25 项测试全绿）。
 
 关键设计：agent 的判断力经 `JsonFileBackend` 以 JSON 文件交接——控制器只调度与执行规则，agent 输出缺失时写输入并抛 `PendingAgentInput`（exit 2），执行体（人 / LLM runtime）按 `prompts/` 契约写回后重跑；全部产物已存在时管线为只读回放。

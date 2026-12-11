@@ -21,37 +21,47 @@
     },
     {
       "id": "E02",
-      "date": "2026-11-13",
-      "title": "英伟达 CEO 突然辞职，治理担忧冲击 AI 链",
-      "summary": "Jensen Huang 上周突然辞去 CEO（报道称涉丑闻），NVDA 单日跌 9.3%；市场质疑其对 CoreWeave 等被投企业（持股约 13%）的背书与资金支持能力。",
+      "date": "2026-11-12",
+      "title": "黄仁勋 11/12 辞去英伟达 CEO，11/23 复职",
+      "summary": "11/12 Huang 因违反《行为准则》《利益冲突政策》辞职（报道涉与疑似中国情报资产人员的私人关系），NVDA 急跌、市值一度蒸发超 1 万亿美元；11/23 董事会一致同意复职，当日 NVDA 暴涨 31%（2003 年以来最大单日涨幅），费城半导体指数大涨、CoreWeave 等 AI 标的反弹。治理冲击已在窗口中段消化。",
       "sources": [
         {
-          "title": "Stocks Erase 2026 Gains as AI Selloff Deepens",
-          "url": "https://finance.yahoo.com/news/chinese-property-stocks-sink-goldman-015134738.html",
-          "date": "2026-11-21"
+          "title": "Jensen Huang scandal (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Jensen_Huang_spying_scandal",
+          "date": "2026-11-09"
         },
         {
-          "title": "Why Tech Stocks Are Falling: The November 2026 AI Selloff Explained",
-          "url": "https://8figures.com/blog/stocks/tech-stocks-selloff-november-2026",
-          "date": "2026-11-20"
+          "title": "Stock Market Rally: Nvidia Jumps 31% as Huang Returns",
+          "url": "https://aibubblemonitor.com/news/stock-market-rally-nvidia-huang-reinstated-nasdaq",
+          "date": "2026-11-23"
+        },
+        {
+          "title": "Jensen Huang reinstated as Nvidia CEO (ABC News)",
+          "url": "https://abcnews.com/video/138375791/",
+          "date": "2026-11-23"
         }
       ]
     },
     {
       "id": "E03",
-      "date": "2026-11-04",
-      "title": "CoreWeave 股价创上市以来新低，信用压力发酵",
-      "summary": "CRWV 收跌 $44.13（-8.9%）创 Nasdaq 上市以来新低；债务约 350 亿美元，GPU 抵押贷款利率约 9%，再融资成本逼近租金回报。",
+      "date": "2026-11-20",
+      "title": "CoreWeave 跌破 IPO 发行价",
+      "summary": "11/5 单日跌 9.83% 至 $40.58（52 周新低）；11/20 收于 $39.51，跌破 40 美元 IPO 发行价，较 2025 年 6 月高点 $187 回撤约 79%。信用压力在窗口内先恶化。",
       "sources": [
         {
-          "title": "CoreWeave New All-Time Low at $44.13 as Credit Stress Deepens",
+          "title": "CoreWeave Briefly Trades Below $40 IPO Price Amid Financing Worries",
+          "url": "https://beincrypto.com/coreweave-stock-below-ipo-price/",
+          "date": "2026-11-20"
+        },
+        {
+          "title": "CoreWeave Stock Price, November 2026",
           "url": "https://slicast.com/commentary/coreweave-2026-11-05",
           "date": "2026-11-05"
         },
         {
-          "title": "Neocloud Statistics 2026: CoreWeave's $35 Billion Debt",
-          "url": "https://axis-intelligence.com/neocloud-statistics/",
-          "date": "2026-11-05"
+          "title": "CoreWeave - 1 Year Stock Price History (Macrotrends)",
+          "url": "https://www.macrotrends.net/stocks/charts/CRWV/coreweave/stock-price-history",
+          "date": "2026-12"
         }
       ]
     },
@@ -122,6 +132,29 @@
           "title": "Stocks Erase 2026 Gains as AI Selloff Deepens",
           "url": "https://www.etf.com/sections/features/stocks-erase-2026-gains-ai-selloff-deepens",
           "date": "2026-11-20"
+        }
+      ]
+    },
+    {
+      "id": "E09",
+      "date": "2026-11-30",
+      "title": "CoreWeave 启动 43 亿美元 Meta 担保 GPU 抵押贷款",
+      "summary": "以 Meta 合同（价值至少 190 亿美元）担保的 43 亿美元 GPU 抵押贷款启动早期定价，收益率约 7%-7.5%（明显低于 2025 年下半年约 9% 的旧口径）；12/4 获逾 80 亿美元认购，CRWV 当日涨 7%。信用压力窗口内缓解。",
+      "sources": [
+        {
+          "title": "CoreWeave launches $4.3B GPU-backed loan for Meta buildout",
+          "url": "https://dealroom.co/news/177115-coreweave-launches-4-3b-gpu-backed-loan-for-meta-buildout/",
+          "date": "2026-11-30"
+        },
+        {
+          "title": "CoreWeave Soars 7% as $4.3B Meta-Backed Chip Loan Draws Over $8B in Orders",
+          "url": "https://www.tikr.com/blog/coreweave-soars-7-as-4-3-billion-meta-backed-chip-loan-draws-over-8-billion-in-orders",
+          "date": "2026-12-04"
+        },
+        {
+          "title": "CoreWeave Raises $8.5 Billion GPU Loan Backed by Meta Deal (Bloomberg)",
+          "url": "https://news.bloomberglaw.com/capital-markets/coreweave-raises-8-5-billion-gpu-loan-backed-by-meta-deal",
+          "date": "2026-03-31"
         }
       ]
     }

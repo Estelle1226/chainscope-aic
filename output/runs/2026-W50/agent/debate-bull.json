@@ -1,28 +1,28 @@
 {
   "side": "bull",
   "node_id": "neocloud",
-  "thesis": "Neocloud 本月 -18% 是贴现率与治理情绪冲击下的超跌出清，而非现金流恶化：租金价格 11 月企稳且 CoreWeave 逆势提价，链上终端需求（云厂 capex）未下修，价格隐含的预期下修跑在了基本面数据前面。",
+  "thesis": "Neocloud 窗口期 -18% 是贴现率与治理情绪冲击下的超跌出清，而非现金流恶化：租金价格企稳且 CoreWeave 逆势提价，12 月新发 Meta 担保抵押贷以 7%-7.5% 收益率获两倍超额认购，融资窗口重开；链上终端需求（云厂 capex）未下修。",
   "evidence": [
     {
-      "point": "CoreWeave 在 Q3 电话会披露全线上调 GPU 租用价格——与'租金崩塌'叙事相反，头部 neocloud 在需求逆风期仍握有定价权，GPU 采购成本（P009：占其成本约 65%）可通过提价向下游转嫁。",
+      "point": "CoreWeave 启动 43 亿美元 Meta 合同担保 GPU 抵押贷款，早期定价收益率约 7%-7.5%，获逾 80 亿美元认购（12/4 CRWV 单日 +7%）。融资成本较 2025 下半年约 9% 的旧口径显著下行（P016），信用市场已用真金白银给出裁决：头部 neocloud 的偿付能力仍受认可。",
+      "source": "https://dealroom.co/news/177115-coreweave-launches-4-3b-gpu-backed-loan-for-meta-buildout/ ; https://www.tikr.com/blog/coreweave-soars-7-as-4-3-billion-meta-backed-chip-loan-draws-over-8-billion-in-orders",
+      "param_refs": ["P016"]
+    },
+    {
+      "point": "CoreWeave Q3 电话会披露全线上调 GPU 租用价格——与'租金崩塌'叙事相反，头部 neocloud 在需求逆风期仍握有定价权，GPU 采购成本（P009：占其成本约 65%）可通过提价向下游转嫁。",
       "source": "https://www.insidedeeptech.com/coreweave-ai-neocloud-gpu-fleet-debt-full-guide/",
       "param_refs": ["P009"]
     },
     {
-      "point": "H100 租赁基准价 11 月 10 日读数 $3.06-3.10/GPU-hr，月内企稳，未现失速下跌——租金这一核心现金流变量没有恶化。",
-      "source": "https://usd.ai/blog/h100-rental-price",
+      "point": "H100 租赁基准价 11/10 读数 $3.06-3.10/GPU-hr，月内企稳，核心现金流变量未恶化；且黄仁勋治理危机已随 11/23 复职（当日 NVDA +31%）闭环，不构成持续冲击。",
+      "source": "https://usd.ai/blog/h100-rental-price ; https://aibubblemonitor.com/news/stock-market-rally-nvidia-huang-reinstated-nasdaq",
       "param_refs": []
     },
     {
-      "point": "链上终端需求未变：四大云厂 2026 capex 合计 3800 亿美元（P010A-D）、其中服务器支出约 2090 亿美元仍在上修通道；引擎敏感性显示 neocloud 需求 +10% 对应 GPU +6.5%、HBM +1.17%，链上传导通畅，需求端没有断裂。",
+      "point": "链上终端需求未变：四大云厂 2026 capex 合计 3800 亿美元（P010A-D）、其中服务器支出约 2090 亿美元；引擎敏感性显示 neocloud 需求 +10% 对应 GPU +6.5%、HBM +1.17%，需求端没有断裂。",
       "source": "engine_snapshot: sensitivity +10 / key_metrics.hyperscaler_server_spend_usd_bn",
       "param_refs": ["P010A", "P010B", "P010C", "P010D"]
-    },
-    {
-      "point": "12 月 9 日加息在 11 月下旬已定价约 95%——贴现率冲击属于'利空落地'，而 NVDA 治理事件不改变 neocloud 的租金现金流本身。",
-      "source": "https://www.thevccorner.com/p/the-ai-selloff-wiped-out-8-trillion",
-      "param_refs": []
     }
   ],
-  "caveats": "本方最脆弱处不在需求而在再融资窗口：约 350 亿美元债务、GPU 抵押贷款利率约 9% 是真实约束；若加息后信用利差继续走阔，高杠杆扩张模式仍要经历估值与流动性的双重压力测试。"
+  "caveats": "本方最脆弱处在存量浮动利率敞口：截至 6/30 约 355.5 亿美元债务本金中，存量浮动利率部分仍对 12/9 加息后的利率路径敏感；若信用利差走阔，新发贷款的改善可能只是阶段性的。"
 }

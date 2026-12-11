@@ -164,6 +164,17 @@ parameters:
     changelog:
       - {date: "2026-12-10", by: owner, note: 初始值"}
 
+  - id: P016
+    name: gpu_mortgage_loan_yield_recent
+    desc: CoreWeave 近期 Meta 合同担保 GPU 抵押贷收益率（2026 年 11-12 月新发）
+    value: 0.0725
+    unit: yield
+    source_type: press
+    source: 43 亿美元 Meta 担保贷款早期定价 7%-7.5%（Dealroom 2026-11-30；Yahoo/Bloomberg 同题报道）
+    confidence: medium
+    changelog:
+      - {date: "2026-12-10", by: owner, note: 初始值，用于区分 9% 旧口径与 7-7.5% 新发口径}
+
   - id: P015
     name: nvl72_power_kw
     desc: GB200 NVL72 机柜功率

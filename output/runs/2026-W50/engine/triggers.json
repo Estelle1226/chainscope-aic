@@ -11,7 +11,7 @@
       "node_id": "gpu",
       "event_type": "policy",
       "materiality": 4,
-      "summary": "12/9 美联储加息落地（事前定价约 95%）。贴现率上行直接压制高估值算力资产，是 W50 全链 risk-off 的宏观触发器；对链上影响以估值端为主、基本面端为辅（本周背离检测以 gpu 为锚即源于此）。",
+      "summary": "12/9 美联储加息落地（事前定价约 95%）。贴现率上行直接压制高估值算力资产，是窗口期全链 risk-off 的宏观触发器；对链上影响以估值端为主、基本面端为辅（背离检测以 gpu 为锚即源于此）。",
       "sources": [
         "https://www.thevccorner.com/p/the-ai-selloff-wiped-out-8-trillion",
         "https://finance.yahoo.com/markets/stocks/articles/nasdaq-correction-traders-pricing-december-175102246.html"
@@ -23,10 +23,10 @@
       "node_id": "neocloud",
       "event_type": "policy",
       "materiality": 4,
-      "summary": "同一加息事件对 neocloud 的二次冲击：GPU 抵押贷款利率约 9%，加息推高再融资成本；CRWV 类高杠杆扩张模式对利率路径最敏感（与 E03 信用压力互为印证）。",
+      "summary": "同一加息事件对 neocloud 的二次冲击：GPU 抵押贷多为浮动利率，12/9 加息推高存量债务利息支出；neocloud 为链上杠杆最高环节（见 E03/E09 的信用事件与缓解）。",
       "sources": [
         "https://www.thevccorner.com/p/the-ai-selloff-wiped-out-8-trillion",
-        "https://axis-intelligence.com/neocloud-statistics/"
+        "https://dealroom.co/news/177115-coreweave-launches-4-3b-gpu-backed-loan-for-meta-buildout/"
       ],
       "confidence": "medium"
     },
@@ -35,10 +35,11 @@
       "node_id": "gpu",
       "event_type": "other",
       "materiality": 4,
-      "summary": "NVDA CEO 突然辞职（报道称涉丑闻），单日 -9.3%。市场质疑其对 CoreWeave（持股约 13%）等被投企业的背书与资金支持能力——治理事件冲击链上信用结构，是本周 gpu 节点深跌的核心催化剂。",
+      "summary": "黄仁勋 11/12 辞去 CEO（违反《行为准则》《利益冲突政策》），NVDA 急跌、市值一度蒸发超 1 万亿美元；11/23 董事会一致复职，当日 NVDA +31%（2003 年以来最大单日涨幅）。治理冲击已在窗口中段（11/23）闭环，不构成 12 月持续冲击源；12 月的下跌主因应归于宏观贴现率（E01）。",
       "sources": [
-        "https://finance.yahoo.com/news/chinese-property-stocks-sink-goldman-015134738.html",
-        "https://8figures.com/blog/stocks/tech-stocks-selloff-november-2026"
+        "https://en.wikipedia.org/wiki/Jensen_Huang_spying_scandal",
+        "https://aibubblemonitor.com/news/stock-market-rally-nvidia-huang-reinstated-nasdaq",
+        "https://abcnews.com/video/138375791/"
       ],
       "confidence": "high"
     },
@@ -47,10 +48,11 @@
       "node_id": "neocloud",
       "event_type": "other",
       "materiality": 4,
-      "summary": "CoreWeave 创上市以来新低 $44.13（-8.9%）；债务约 350 亿美元，GPU 抵押贷款利率约 9%——再融资成本逼近租金回报，属信用事件而非单纯估值波动。",
+      "summary": "CoreWeave 信用压力：11/5 单日跌 9.83% 至 $40.58（52 周新低）；11/20 收于 $39.51，跌破 40 美元 IPO 发行价，较 2025/6 高点 $187 回撤约 79%。截至 6/30 报告债务本金 355.5 亿美元。属信用事件而非单纯估值波动（窗口末段随 E09 缓解）。",
       "sources": [
+        "https://beincrypto.com/coreweave-stock-below-ipo-price/",
         "https://slicast.com/commentary/coreweave-2026-11-05",
-        "https://axis-intelligence.com/neocloud-statistics/"
+        "https://siliconlien.com/research/refi-wall-2026-08/"
       ],
       "confidence": "high"
     },
@@ -63,6 +65,19 @@
       "sources": [
         "https://www.kr-inside.com/2026/10/sk-hynix-q3-2026-earnings-analysis-hbm4.html",
         "https://codeoxi.com/blog/nvidia-sk-hynix-hbm4-deal"
+      ],
+      "confidence": "high"
+    },
+    {
+      "raw_id": "E09",
+      "node_id": "neocloud",
+      "event_type": "supply_chain",
+      "materiality": 4,
+      "summary": "CoreWeave 启动 43 亿美元 Meta 合同担保 GPU 抵押贷，早期定价收益率约 7%-7.5%（低于 2025 下半年约 9% 的旧口径）；12/4 获逾 80 亿美元认购、CRWV 涨 7%。信用压力在窗口末段明显缓解，为 P016 参数级证据——空方'利差安全垫极薄'论据需按新发口径重新校准。",
+      "sources": [
+        "https://dealroom.co/news/177115-coreweave-launches-4-3b-gpu-backed-loan-for-meta-buildout/",
+        "https://www.tikr.com/blog/coreweave-soars-7-as-4-3-billion-meta-backed-chip-loan-draws-over-8-billion-in-orders",
+        "https://news.bloomberglaw.com/capital-markets/coreweave-raises-8-5-billion-gpu-loan-backed-by-meta-deal"
       ],
       "confidence": "high"
     }
