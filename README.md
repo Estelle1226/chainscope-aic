@@ -14,7 +14,10 @@ ChainScope 是一家 AI-native 投研公司，服务**科技赛道权益研究�
 
 ## 仓库地址
 
-不适用远程仓库。按作业要求，本项目以本地 ZIP（`EMF27E020-aic.zip`，内含完整 `.git/` 历史）形式提交。
+- GitHub：https://github.com/Estelle1226/chainscope-aic
+- 展示站点（GitHub Pages）：https://estelle1226.github.io/chainscope-aic/
+
+按作业要求，最终同时提交本地 ZIP（`EMF27E020-aic.zip`，内含完整 `.git/` 历史）。
 
 ## 环境与依赖
 
